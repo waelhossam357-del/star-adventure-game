@@ -310,22 +310,22 @@
     .controls {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      justify-content: center;
+      gap: clamp(16px, 6vw, 44px);
       padding-top: 2px;
       flex-shrink: 0;
     }
     .ctrl-cluster {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
     .game-btn {
       appearance: none;
       touch-action: none;
       -webkit-user-select: none;
       user-select: none;
-      border-radius: 18px;
+      border-radius: 16px;
       font-weight: 900;
       display: flex;
       flex-direction: column;
@@ -340,13 +340,13 @@
       filter: brightness(0.9);
     }
     .btn-move {
-      width: clamp(62px, 18vw, 82px);
-      height: clamp(58px, 15vw, 72px);
+      width: clamp(56px, 15vw, 68px);
+      height: clamp(52px, 13vw, 62px);
       background: linear-gradient(180deg, #334155, #1e293b);
       border: 2px solid rgba(148, 163, 184, 0.45);
       box-shadow: 0 4px 0 #0f172a;
       color: #f8fafc;
-      font-size: 22px;
+      font-size: 20px;
     }
     .btn-move span.lbl {
       font-size: 11px;
@@ -355,25 +355,25 @@
       font-weight: 700;
     }
     .btn-attack {
-      width: clamp(68px, 19vw, 90px);
-      height: clamp(58px, 15vw, 72px);
+      width: clamp(60px, 16vw, 74px);
+      height: clamp(52px, 13vw, 62px);
       background: linear-gradient(180deg, #f97316, #dc2626);
       border: 2px solid #fca5a5;
       box-shadow: 0 4px 0 #991b1b;
       color: #ffffff;
-      font-size: 22px;
+      font-size: 20px;
     }
-    .btn-attack span.lbl { font-size: 12px; margin-top: 1px; }
+    .btn-attack span.lbl { font-size: 11px; margin-top: 1px; }
     .btn-jump {
-      width: clamp(78px, 22vw, 104px);
-      height: clamp(58px, 15vw, 72px);
+      width: clamp(66px, 17vw, 82px);
+      height: clamp(52px, 13vw, 62px);
       background: linear-gradient(180deg, #22c55e, #15803d);
       border: 2px solid #86efac;
       box-shadow: 0 4px 0 #14532d;
       color: #ffffff;
-      font-size: 22px;
+      font-size: 20px;
     }
-    .btn-jump span.lbl { font-size: 12px; margin-top: 1px; }
+    .btn-jump span.lbl { font-size: 11px; margin-top: 1px; }
 
     /* Compact landscape phones */
     @media (max-height: 500px) {
@@ -676,15 +676,15 @@
             ground: [[0, 760], [840, 1460], [1550, 2420]],
             blocks: [
               { x: 250, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
-              { x: 290, y: 196, w: 40, h: 36, type: 'power', reward: 'shield' },
+              { x: 290, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 330, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 520, y: 204, w: 120, h: 28, type: 'brick' },
-              { x: 560, y: 120, w: 40, h: 36, type: 'power', reward: 'speed' },
+              { x: 560, y: 120, w: 40, h: 36, type: 'power', reward: 'shield' },
               { x: 960, y: 196, w: 40, h: 36, type: 'brick' },
-              { x: 1000, y: 196, w: 40, h: 36, type: 'power', reward: 'heart' },
+              { x: 1000, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 1040, y: 196, w: 40, h: 36, type: 'brick' },
               { x: 1660, y: 186, w: 160, h: 28, type: 'brick' },
-              { x: 1720, y: 104, w: 40, h: 36, type: 'power', reward: 'triple' },
+              { x: 1720, y: 104, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 2060, y: 244, w: 40, h: 36, type: 'stone' },
               { x: 2100, y: 208, w: 40, h: 72, type: 'stone' },
               { x: 2140, y: 172, w: 40, h: 108, type: 'stone' }
@@ -695,9 +695,7 @@
               { x: 1910, y: 224, w: 56, h: 56 }
             ],
             movingPlatforms: [],
-            pickups: [
-              { x: 1170, y: 238, kind: 'magnet' }
-            ],
+            pickups: [],
             coins: [
               [210, 240], [450, 240], [485, 215], [520, 175], [560, 175], [600, 175],
               [780, 195], [820, 195], [910, 240], [1120, 240], [1160, 200], [1200, 240],
@@ -720,14 +718,14 @@
             length: 2620,
             ground: [[0, 620], [720, 1200], [1380, 1920], [2030, 2620]],
             blocks: [
-              { x: 230, y: 196, w: 40, h: 36, type: 'power', reward: 'triple' },
+              { x: 230, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 270, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 450, y: 196, w: 120, h: 28, type: 'brick' },
               { x: 840, y: 190, w: 120, h: 28, type: 'brick' },
-              { x: 880, y: 106, w: 40, h: 36, type: 'power', reward: 'shield' },
+              { x: 880, y: 106, w: 40, h: 36, type: 'power', reward: 'triple' },
               { x: 1030, y: 162, w: 80, h: 28, type: 'brick' },
               { x: 1490, y: 184, w: 40, h: 36, type: 'brick' },
-              { x: 1530, y: 184, w: 40, h: 36, type: 'power', reward: 'magnet' },
+              { x: 1530, y: 184, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 1570, y: 184, w: 40, h: 36, type: 'brick' },
               { x: 1710, y: 148, w: 120, h: 28, type: 'brick' },
               { x: 2210, y: 244, w: 40, h: 36, type: 'stone' },
@@ -744,7 +742,6 @@
               { x: 1225, y: 222, w: 96, h: 18, minX: 1208, maxX: 1320, vx: 72 }
             ],
             pickups: [
-              { x: 670, y: 160, kind: 'speed' },
               { x: 1770, y: 112, kind: 'heart' }
             ],
             coins: [
@@ -772,15 +769,15 @@
             length: 2740,
             ground: [[0, 640], [760, 1220], [1390, 1940], [2100, 2740]],
             blocks: [
-              { x: 220, y: 196, w: 40, h: 36, type: 'power', reward: 'speed' },
+              { x: 220, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 260, y: 196, w: 40, h: 36, type: 'brick' },
-              { x: 300, y: 196, w: 40, h: 36, type: 'power', reward: 'magnet' },
+              { x: 300, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 460, y: 164, w: 120, h: 28, type: 'brick' },
               { x: 880, y: 192, w: 120, h: 28, type: 'brick' },
-              { x: 920, y: 108, w: 40, h: 36, type: 'power', reward: 'shield' },
+              { x: 920, y: 108, w: 40, h: 36, type: 'power', reward: 'speed' },
               { x: 1060, y: 142, w: 120, h: 28, type: 'brick' },
               { x: 1520, y: 192, w: 160, h: 28, type: 'brick' },
-              { x: 1580, y: 108, w: 40, h: 36, type: 'power', reward: 'triple' },
+              { x: 1580, y: 108, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 1740, y: 152, w: 120, h: 28, type: 'brick' },
               { x: 2300, y: 244, w: 40, h: 36, type: 'stone' },
               { x: 2340, y: 208, w: 40, h: 72, type: 'stone' },
@@ -798,8 +795,7 @@
               { x: 1965, y: 208, w: 92, h: 18, minX: 1950, maxX: 2045, vx: 74 }
             ],
             pickups: [
-              { x: 1120, y: 108, kind: 'heart' },
-              { x: 2010, y: 170, kind: 'shield' }
+              { x: 2010, y: 170, kind: 'magnet' }
             ],
             coins: [
               [390, 235], [430, 210], [480, 130], [520, 130], [560, 130],
@@ -827,11 +823,11 @@
             length: 2820,
             ground: [[0, 580], [700, 1140], [1300, 1740], [1920, 2240], [2380, 2820]],
             blocks: [
-              { x: 210, y: 196, w: 40, h: 36, type: 'power', reward: 'shield' },
-              { x: 250, y: 196, w: 40, h: 36, type: 'power', reward: 'triple' },
+              { x: 210, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
+              { x: 250, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 410, y: 182, w: 120, h: 28, type: 'brick' },
               { x: 820, y: 186, w: 160, h: 28, type: 'brick' },
-              { x: 880, y: 104, w: 40, h: 36, type: 'power', reward: 'speed' },
+              { x: 880, y: 104, w: 40, h: 36, type: 'power', reward: 'shield' },
               { x: 1410, y: 180, w: 120, h: 28, type: 'brick' },
               { x: 1570, y: 140, w: 120, h: 28, type: 'brick' },
               { x: 1990, y: 196, w: 160, h: 28, type: 'brick' },
@@ -851,10 +847,7 @@
               { x: 1785, y: 202, w: 94, h: 18, minX: 1765, maxX: 1865, vx: 90 },
               { x: 2265, y: 216, w: 88, h: 18, minX: 2250, maxX: 2335, vx: 80 }
             ],
-            pickups: [
-              { x: 1625, y: 102, kind: 'magnet' },
-              { x: 2110, y: 160, kind: 'shield' }
-            ],
+            pickups: [],
             coins: [
               [340, 238], [430, 150], [470, 150], [510, 150],
               [840, 154], [890, 154], [940, 154], [1200, 174], [1245, 174],
@@ -882,15 +875,15 @@
             length: 2880,
             ground: [[0, 600], [720, 1180], [1340, 1800], [1980, 2880]],
             blocks: [
-              { x: 220, y: 196, w: 40, h: 36, type: 'power', reward: 'speed' },
+              { x: 220, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 260, y: 196, w: 40, h: 36, type: 'brick' },
-              { x: 300, y: 196, w: 40, h: 36, type: 'power', reward: 'shield' },
+              { x: 300, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 460, y: 184, w: 120, h: 28, type: 'brick' },
               { x: 840, y: 172, w: 120, h: 28, type: 'brick' },
               { x: 1000, y: 132, w: 120, h: 28, type: 'brick' },
               { x: 1040, y: 58, w: 40, h: 36, type: 'power', reward: 'triple' },
               { x: 1460, y: 190, w: 160, h: 28, type: 'brick' },
-              { x: 1520, y: 104, w: 40, h: 36, type: 'power', reward: 'magnet' },
+              { x: 1520, y: 104, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 2090, y: 180, w: 120, h: 28, type: 'brick' },
               { x: 2260, y: 140, w: 120, h: 28, type: 'brick' },
               { x: 2480, y: 244, w: 40, h: 36, type: 'stone' },
@@ -909,8 +902,7 @@
               { x: 1840, y: 198, w: 100, h: 18, minX: 1820, maxX: 1925, vx: 98 }
             ],
             pickups: [
-              { x: 900, y: 136, kind: 'heart' },
-              { x: 2320, y: 102, kind: 'shield' }
+              { x: 2320, y: 102, kind: 'speed' }
             ],
             coins: [
               [380, 236], [480, 150], [520, 150], [560, 150],
@@ -940,15 +932,15 @@
             length: 2980,
             ground: [[0, 580], [700, 1140], [1300, 1740], [1900, 2980]],
             blocks: [
-              { x: 210, y: 196, w: 40, h: 36, type: 'power', reward: 'shield' },
-              { x: 250, y: 196, w: 40, h: 36, type: 'power', reward: 'triple' },
-              { x: 290, y: 196, w: 40, h: 36, type: 'power', reward: 'speed' },
+              { x: 210, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
+              { x: 250, y: 196, w: 40, h: 36, type: 'brick' },
+              { x: 290, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 430, y: 174, w: 100, h: 28, type: 'brick' },
               { x: 800, y: 190, w: 120, h: 28, type: 'brick' },
-              { x: 840, y: 106, w: 40, h: 36, type: 'power', reward: 'magnet' },
+              { x: 840, y: 106, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 960, y: 142, w: 120, h: 28, type: 'brick' },
               { x: 1400, y: 190, w: 160, h: 28, type: 'brick' },
-              { x: 1460, y: 104, w: 40, h: 36, type: 'power', reward: 'heart' },
+              { x: 1460, y: 104, w: 40, h: 36, type: 'power', reward: 'shield' },
               { x: 2020, y: 184, w: 140, h: 28, type: 'brick' },
               { x: 2220, y: 144, w: 140, h: 28, type: 'brick' },
               { x: 2270, y: 66, w: 40, h: 36, type: 'power', reward: 'triple' },
@@ -967,11 +959,7 @@
               { x: 1170, y: 208, w: 98, h: 18, minX: 1150, maxX: 1255, vx: 98 },
               { x: 1770, y: 204, w: 100, h: 18, minX: 1750, maxX: 1855, vx: 102 }
             ],
-            pickups: [
-              { x: 1020, y: 106, kind: 'shield' },
-              { x: 2090, y: 146, kind: 'speed' },
-              { x: 2440, y: 230, kind: 'magnet' }
-            ],
+            pickups: [],
             coins: [
               [370, 236], [450, 142], [490, 142],
               [820, 158], [860, 158], [900, 158], [980, 110], [1060, 110],

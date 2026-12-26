@@ -410,7 +410,7 @@
     .ctrl-cluster {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       pointer-events: none;
     }
     .game-btn {
@@ -437,46 +437,60 @@
       filter: brightness(1.08);
     }
     .btn-move {
-      width: clamp(54px, 14vw, 66px);
-      height: clamp(54px, 14vw, 66px);
-      background: rgba(15, 23, 42, 0.52);
-      border: 2px solid rgba(255, 255, 255, 0.52);
+      width: clamp(68px, 18vw, 84px);
+      height: clamp(68px, 18vw, 84px);
+      background: rgba(15, 23, 42, 0.56);
+      border: 2.5px solid rgba(255, 255, 255, 0.6);
       color: #ffffff;
-      font-size: 20px;
+      font-size: 25px;
     }
     .btn-move span.lbl {
-      font-size: 10px;
-      color: rgba(255, 255, 255, 0.9);
-      margin-top: 1px;
-      font-weight: 700;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.94);
+      margin-top: 2px;
+      font-weight: 800;
     }
     .btn-attack {
-      width: clamp(58px, 15vw, 70px);
-      height: clamp(58px, 15vw, 70px);
-      background: rgba(239, 68, 68, 0.68);
-      border: 2px solid rgba(254, 202, 202, 0.85);
+      width: clamp(72px, 19vw, 88px);
+      height: clamp(72px, 19vw, 88px);
+      background: rgba(239, 68, 68, 0.72);
+      border: 2.5px solid rgba(254, 202, 202, 0.9);
       color: #ffffff;
-      font-size: 20px;
+      font-size: 23px;
     }
-    .btn-attack span.lbl { font-size: 10.5px; margin-top: 1px; }
+    .btn-attack span.lbl { font-size: 11.5px; margin-top: 1px; font-weight: 800; }
+    .btn-attack span.ammo-tag {
+      font-size: 11px;
+      font-weight: 900;
+      margin-top: 1px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+      font-variant-numeric: tabular-nums;
+    }
+    .btn-attack.locked {
+      background: rgba(30, 41, 59, 0.72);
+      border: 2.5px dashed rgba(250, 204, 21, 0.85);
+      color: #fde047;
+    }
     .btn-jump {
-      width: clamp(64px, 16vw, 76px);
-      height: clamp(64px, 16vw, 76px);
-      background: rgba(22, 163, 74, 0.68);
-      border: 2px solid rgba(187, 247, 208, 0.88);
+      width: clamp(78px, 21vw, 96px);
+      height: clamp(78px, 21vw, 96px);
+      background: rgba(22, 163, 74, 0.72);
+      border: 2.5px solid rgba(187, 247, 208, 0.92);
       color: #ffffff;
-      font-size: 21px;
+      font-size: 26px;
     }
-    .btn-jump span.lbl { font-size: 11px; margin-top: 1px; }
+    .btn-jump span.lbl { font-size: 12.5px; margin-top: 1px; font-weight: 800; }
 
     /* Compact landscape phones */
     @media (max-height: 500px) {
       .app { gap: 4px; padding: 4px 8px; }
       .hud { padding: 4px 8px; font-size: 12px; }
       .controls { bottom: 8px; }
-      .btn-move { width: 48px; height: 48px; font-size: 18px; }
-      .btn-attack { width: 52px; height: 52px; font-size: 18px; }
-      .btn-jump { width: 58px; height: 58px; font-size: 19px; }
+      .btn-move { width: 58px; height: 58px; font-size: 21px; }
+      .btn-attack { width: 62px; height: 62px; font-size: 20px; }
+      .btn-jump { width: 68px; height: 68px; font-size: 22px; }
       .card { padding: 12px; gap: 6px; }
       .card-badge { font-size: 26px; }
       .card h1 { font-size: 17px; }
@@ -492,6 +506,7 @@
         <span id="hudHearts" class="hearts" aria-label="القلوب">❤️❤️❤️</span>
         <span class="stat-pill">🪙 <span id="hudCoins">0</span></span>
         <span class="stat-pill">⭐ <span id="hudScore">0</span></span>
+        <span id="hudAmmo" class="stat-pill">🔥 5/5</span>
       </div>
       <div class="hud-group">
         <button id="btnInstallTop" type="button" class="icon-btn install-pill hidden" aria-label="تثبيت اللعبة">📲 تثبيت</button>
@@ -530,7 +545,7 @@
 
           <div id="panelGuide" class="tab-panel">
             <div class="guide-grid">
-              <div class="guide-card"><strong>⚡ القوات (نادرة)</strong>🛡️ حماية · ⚡ سرعة<br>🔥 نار ثلاثية · 🧲 مغناطيس · ❤️ قلب</div>
+              <div class="guide-card"><strong>🔥 الضرب والقوات</strong>الضرب: 5 طلقات (لو خلص اجمع 3 عملات)<br>🛡️ حماية · ⚡ سرعة · 🔥 ثلاثي · 🧲 مغناطيس</div>
               <div class="guide-card"><strong>🐛 الحشرات</strong>🔴 عادية · ⚫ سريعة · 🐝 نحلة<br>🟣 شوكية (اضربها!) · 🟢 قافزة!</div>
             </div>
           </div>
@@ -565,7 +580,9 @@
         </div>
         <div class="ctrl-cluster">
           <button id="btnAttack" type="button" class="game-btn btn-attack" aria-label="ضرب">
-            <span>🔥</span><span class="lbl">ضرب</span>
+            <span id="attackIcon">🔥</span>
+            <span id="attackLbl" class="lbl">ضرب</span>
+            <span id="attackAmmo" class="ammo-tag">5/5</span>
           </button>
           <button id="btnJump" type="button" class="game-btn btn-jump" aria-label="نط">
             <span>⬆</span><span class="lbl">نط</span>
@@ -640,6 +657,10 @@
       const hudHearts = document.getElementById('hudHearts');
       const hudCoins = document.getElementById('hudCoins');
       const hudScore = document.getElementById('hudScore');
+      const hudAmmo = document.getElementById('hudAmmo');
+      const attackIcon = document.getElementById('attackIcon');
+      const attackLbl = document.getElementById('attackLbl');
+      const attackAmmo = document.getElementById('attackAmmo');
       const hudLevel = document.getElementById('hudLevel');
       const powersBar = document.getElementById('powersBar');
       const btnLevels = document.getElementById('btnLevels');
@@ -751,6 +772,14 @@
         win: () => {
           [523, 659, 784, 1047, 1319].forEach((n, i) => playTone(n, n, 0.16, 'triangle', 0.1, i * 0.1));
         },
+        empty: () => {
+          playTone(170, 120, 0.09, 'square', 0.05);
+        },
+        reload: () => {
+          playTone(523, 523, 0.08, 'triangle', 0.09, 0);
+          playTone(659, 659, 0.08, 'triangle', 0.09, 0.06);
+          playTone(880, 1047, 0.16, 'triangle', 0.1, 0.12);
+        },
         gameover: () => {
           [330, 294, 262, 196].forEach((n, i) => playTone(n, n * 0.9, 0.2, 'sawtooth', 0.07, i * 0.14));
         }
@@ -784,6 +813,8 @@
       const COYOTE_TIME = 0.13;
       const JUMP_BUFFER = 0.13;
       const MAX_HEARTS = 4;
+      const MAX_AMMO = 5;
+      const COINS_TO_REFILL = 3;
 
       let viewW = 760;
       function resizeCanvas() {
@@ -1384,6 +1415,8 @@
 
       // Active superpower timers (seconds remaining)
       let powers = { shield: 0, speed: 0, triple: 0, magnet: 0 };
+      let ammo = MAX_AMMO;
+      let refillCoins = 0;
 
       const input = {
         left: false,
@@ -1453,6 +1486,8 @@
         cameraX = 0;
         shakeTimer = 0;
         flagAnim = 0;
+        ammo = MAX_AMMO;
+        refillCoins = 0;
         rebuildSolids();
         updateHUD();
         updatePowersBar();
@@ -1477,6 +1512,35 @@
         hudCoins.textContent = coinsCollected;
         hudScore.textContent = score;
         hudLevel.textContent = `دور ${levelIndex + 1}/${levels.length}`;
+        if (ammo > 0) {
+          hudAmmo.textContent = `🔥 ${ammo}/${MAX_AMMO}`;
+          btnAttack.classList.remove('locked');
+          attackIcon.textContent = '🔥';
+          attackLbl.textContent = 'ضرب';
+          attackAmmo.textContent = `${ammo}/${MAX_AMMO}`;
+        } else {
+          hudAmmo.textContent = `🔒 🪙 ${refillCoins}/${COINS_TO_REFILL}`;
+          btnAttack.classList.add('locked');
+          attackIcon.textContent = '🪙';
+          attackLbl.textContent = 'اجمع';
+          attackAmmo.textContent = `${refillCoins}/${COINS_TO_REFILL}`;
+        }
+      }
+
+      function onCoinEarned(x, y) {
+        if (ammo <= 0) {
+          refillCoins++;
+          if (refillCoins >= COINS_TO_REFILL) {
+            ammo = MAX_AMMO;
+            refillCoins = 0;
+            SFX.reload();
+            spawnBurst(player.x + player.w / 2, player.y + player.h / 2, '#f97316', 14, 170);
+            addPopup(player.x + player.w / 2, player.y - 12, `🔥 +${MAX_AMMO} طلقات!`, '#fde047');
+          } else {
+            const left = COINS_TO_REFILL - refillCoins;
+            addPopup(x, y - 22, `باقي ${left} للضرب`, '#fca5a5');
+          }
+        }
       }
 
       function updatePowersBar() {
@@ -1710,6 +1774,7 @@
             SFX.coin();
             spawnBurst(block.x + 20, block.y, '#fde047', 10, 130);
             addPopup(block.x + 20, block.y - 6, '+100', '#fde047');
+            onCoinEarned(block.x + 20, block.y);
             updateHUD();
           }
         } else {
@@ -1749,6 +1814,15 @@
         const isTriple = powers.triple > 0;
         const maxAllowed = isTriple ? 9 : 3;
         if (player.attackCooldown > 0 || fireballs.length >= maxAllowed) return;
+        if (ammo <= 0) {
+          player.attackCooldown = 0.35;
+          SFX.empty();
+          const left = COINS_TO_REFILL - refillCoins;
+          addPopup(player.x + player.w / 2, player.y - 10, `اجمع ${left} عملة!`, '#fca5a5');
+          return;
+        }
+        ammo--;
+        updateHUD();
         player.attackCooldown = isTriple ? 0.24 : 0.26;
         player.shootPose = 0.16;
 
@@ -1987,6 +2061,7 @@
             SFX.coin();
             spawnBurst(c.x, c.y, '#fde047', 6, 95);
             addPopup(c.x, c.y - 8, '+50', '#fde047');
+            onCoinEarned(c.x, c.y);
             updateHUD();
           }
         }

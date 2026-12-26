@@ -1,4 +1,4 @@
-const CACHE_NAME = 'star-adventure-v3';
+const CACHE_NAME = 'star-adventure-v4';
 const ASSETS = [
   './',
   './index.html',

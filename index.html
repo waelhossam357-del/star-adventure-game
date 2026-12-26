@@ -306,26 +306,34 @@
     }
     .secondary-btn.hidden { display: none; }
 
-    /* Mobile Touch Controls */
+    /* Floating Translucent Controls Inside Game Screen */
     .controls {
+      position: absolute;
+      inset-inline: 0;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      z-index: 6;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(32px, 12vw, 84px);
-      padding-top: 2px;
-      flex-shrink: 0;
+      align-items: flex-end;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 clamp(12px, 4vw, 24px);
+      pointer-events: none;
     }
     .ctrl-cluster {
       display: flex;
       align-items: center;
       gap: 11px;
+      pointer-events: none;
     }
     .game-btn {
       appearance: none;
+      pointer-events: auto;
       touch-action: none;
       -webkit-user-select: none;
       user-select: none;
-      border-radius: 16px;
+      border-radius: 999px;
       font-weight: 900;
       display: flex;
       flex-direction: column;
@@ -333,45 +341,45 @@
       justify-content: center;
       line-height: 1.05;
       cursor: pointer;
-      transition: transform 0.05s ease, filter 0.06s ease;
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+      transition: transform 0.05s ease, filter 0.06s ease, opacity 0.08s ease;
     }
     .game-btn.pressed {
-      transform: translateY(3px) scale(0.95);
-      filter: brightness(0.9);
+      transform: scale(0.92);
+      filter: brightness(1.08);
     }
     .btn-move {
-      width: clamp(56px, 15vw, 68px);
-      height: clamp(52px, 13vw, 62px);
-      background: linear-gradient(180deg, #334155, #1e293b);
-      border: 2px solid rgba(148, 163, 184, 0.45);
-      box-shadow: 0 4px 0 #0f172a;
-      color: #f8fafc;
+      width: clamp(54px, 14vw, 66px);
+      height: clamp(54px, 14vw, 66px);
+      background: rgba(15, 23, 42, 0.52);
+      border: 2px solid rgba(255, 255, 255, 0.52);
+      color: #ffffff;
       font-size: 20px;
     }
     .btn-move span.lbl {
-      font-size: 11px;
-      color: #cbd5e1;
-      margin-top: 2px;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 1px;
       font-weight: 700;
     }
     .btn-attack {
-      width: clamp(60px, 16vw, 74px);
-      height: clamp(52px, 13vw, 62px);
-      background: linear-gradient(180deg, #f97316, #dc2626);
-      border: 2px solid #fca5a5;
-      box-shadow: 0 4px 0 #991b1b;
+      width: clamp(58px, 15vw, 70px);
+      height: clamp(58px, 15vw, 70px);
+      background: rgba(239, 68, 68, 0.68);
+      border: 2px solid rgba(254, 202, 202, 0.85);
       color: #ffffff;
       font-size: 20px;
     }
-    .btn-attack span.lbl { font-size: 11px; margin-top: 1px; }
+    .btn-attack span.lbl { font-size: 10.5px; margin-top: 1px; }
     .btn-jump {
-      width: clamp(66px, 17vw, 82px);
-      height: clamp(52px, 13vw, 62px);
-      background: linear-gradient(180deg, #22c55e, #15803d);
-      border: 2px solid #86efac;
-      box-shadow: 0 4px 0 #14532d;
+      width: clamp(64px, 16vw, 76px);
+      height: clamp(64px, 16vw, 76px);
+      background: rgba(22, 163, 74, 0.68);
+      border: 2px solid rgba(187, 247, 208, 0.88);
       color: #ffffff;
-      font-size: 20px;
+      font-size: 21px;
     }
     .btn-jump span.lbl { font-size: 11px; margin-top: 1px; }
 
@@ -379,7 +387,10 @@
     @media (max-height: 500px) {
       .app { gap: 4px; padding: 4px 8px; }
       .hud { padding: 4px 8px; font-size: 12px; }
-      .btn-move, .btn-attack, .btn-jump { height: 50px; border-radius: 14px; }
+      .controls { bottom: 8px; }
+      .btn-move { width: 48px; height: 48px; font-size: 18px; }
+      .btn-attack { width: 52px; height: 52px; font-size: 18px; }
+      .btn-jump { width: 58px; height: 58px; font-size: 19px; }
       .card { padding: 12px; gap: 6px; }
       .card-badge { font-size: 26px; }
       .card h1 { font-size: 17px; }
@@ -443,25 +454,24 @@
           </div>
         </div>
       </div>
-    </div>
-
-    <!-- Bottom Touch Controls -->
-    <div class="controls" dir="ltr">
-      <div class="ctrl-cluster">
-        <button id="btnLeft" type="button" class="game-btn btn-move" aria-label="يسار">
-          <span>◀</span><span class="lbl">يسار</span>
-        </button>
-        <button id="btnRight" type="button" class="game-btn btn-move" aria-label="يمين">
-          <span>▶</span><span class="lbl">يمين</span>
-        </button>
-      </div>
-      <div class="ctrl-cluster">
-        <button id="btnAttack" type="button" class="game-btn btn-attack" aria-label="ضرب">
-          <span>🔥</span><span class="lbl">ضرب</span>
-        </button>
-        <button id="btnJump" type="button" class="game-btn btn-jump" aria-label="نط">
-          <span>⬆</span><span class="lbl">نط</span>
-        </button>
+      <!-- Floating In-Screen Controls -->
+      <div class="controls" dir="ltr">
+        <div class="ctrl-cluster">
+          <button id="btnLeft" type="button" class="game-btn btn-move" aria-label="يسار">
+            <span>◀</span><span class="lbl">يسار</span>
+          </button>
+          <button id="btnRight" type="button" class="game-btn btn-move" aria-label="يمين">
+            <span>▶</span><span class="lbl">يمين</span>
+          </button>
+        </div>
+        <div class="ctrl-cluster">
+          <button id="btnAttack" type="button" class="game-btn btn-attack" aria-label="ضرب">
+            <span>🔥</span><span class="lbl">ضرب</span>
+          </button>
+          <button id="btnJump" type="button" class="game-btn btn-jump" aria-label="نط">
+            <span>⬆</span><span class="lbl">نط</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>

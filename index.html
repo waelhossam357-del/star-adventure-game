@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="مغامرة النجم" />
-  <meta name="description" content="لعبة منصات عربية زي ماريو بـ 20 دور متدرج الصعوبة وقوات خارقة عشوائية وعملاق ونبتة الوحش و5 قلوب محاولات!" />
+  <meta name="description" content="لعبة منصات عربية زي ماريو بـ 30 دور متدرج الصعوبة وقوات خارقة عشوائية وعملاق ونبتة الوحش و5 قلوب محاولات!" />
   <title>مغامرة النجم ⭐</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
@@ -567,7 +567,7 @@
       <div class="hud-group">
         <button id="btnInstallTop" type="button" class="icon-btn install-pill hidden" aria-label="تثبيت اللعبة">📲 تثبيت</button>
         <button id="btnLevels" type="button" class="icon-btn" title="اختيار الدور">
-          <span id="hudLevel">دور 1/20</span> ▾
+          <span id="hudLevel">دور 1/30</span> ▾
         </button>
         <button id="btnSound" type="button" class="icon-btn" aria-label="الصوت">🔊</button>
         <button id="btnRestart" type="button" class="icon-btn" aria-label="إعادة">↻</button>
@@ -583,16 +583,16 @@
         <div class="card">
           <div id="overlayBadge" class="card-badge">🌟</div>
           <h1 id="overlayTitle">مغامرة النجم</h1>
-          <p id="overlayDesc">20 دور بتزيد صعوبتها بالتدريج — قوات خارقة عشوائية ونبتة الوحش!</p>
+          <p id="overlayDesc">30 دور بتزيد صعوبتها بالتدريج — قوات خارقة عشوائية ونبتة الوحش!</p>
 
           <div id="menuMeta" class="menu-meta">
             <span class="menu-chip">🏆 أعلى نتيجة: <span id="metaBest">0</span></span>
             <span class="menu-chip">💖 المحاولات: <span id="metaLives">5/5</span></span>
-            <span class="menu-chip">⭐ المكتمل: <span id="metaCleared">0/20</span></span>
+            <span class="menu-chip">⭐ المكتمل: <span id="metaCleared">0/30</span></span>
           </div>
 
           <div id="menuTabs" class="menu-tabs">
-            <button type="button" class="tab-btn active" data-tab="levels">🗺️ الأدوار (20)</button>
+            <button type="button" class="tab-btn active" data-tab="levels">🗺️ الأدوار (30)</button>
             <button type="button" class="tab-btn" data-tab="guide">⚡ القوات والحشرات</button>
           </div>
 
@@ -1570,8 +1570,18 @@
           { name: 'كثبان النار', icon: '🏜️', theme: 'desert',      diff: 1.83, diffLabel: 'شرس',     hasPower: true,  segs: 6 },
           { name: 'الرعد',       icon: '⚡', theme: 'storm',       diff: 1.86, diffLabel: 'شرس+',    hasPower: false, segs: 7 },
           { name: 'وادي الظل',   icon: '🌑', theme: 'nightforest', diff: 1.89, diffLabel: 'أسطوري',  hasPower: true,  segs: 7 },
-          { name: 'قصر الحمم',   icon: '🏯', theme: 'lava',        diff: 1.92, diffLabel: 'أسطوري+', hasPower: false, segs: 7 },
-          { name: 'عرش النجوم',  icon: '💎', theme: 'starry',      diff: 1.96, diffLabel: 'مستحيل!', hasPower: true,  segs: 7 }
+          { name: 'قصر الحمم',     icon: '🏯', theme: 'lava',        diff: 1.92, diffLabel: 'أسطوري+', hasPower: false, segs: 7 },
+          { name: 'عرش النجوم',    icon: '💎', theme: 'starry',      diff: 1.96, diffLabel: 'أسطوري+', hasPower: true,  segs: 7 },
+          { name: 'جسر الريح',     icon: '🌬️', theme: 'storm',       diff: 1.98, diffLabel: 'خارق',    hasPower: false, segs: 7 },
+          { name: 'مغارة الجمر',   icon: '🔥', theme: 'lava',        diff: 2.00, diffLabel: 'خارق',    hasPower: true,  segs: 7 },
+          { name: 'عاصفة الجليد',  icon: '🧊', theme: 'snow',        diff: 2.02, diffLabel: 'خارق+',   hasPower: false, segs: 8 },
+          { name: 'غابة الأشباح',  icon: '🦇', theme: 'nightforest', diff: 2.04, diffLabel: 'مرعب',    hasPower: true,  segs: 8 },
+          { name: 'صحراء العاصفة', icon: '🏜️', theme: 'desert',      diff: 2.06, diffLabel: 'مرعب+',   hasPower: false, segs: 8 },
+          { name: 'بركان الظلام',  icon: '🌋', theme: 'lava',        diff: 2.08, diffLabel: 'ناري',    hasPower: true,  segs: 8 },
+          { name: 'برق السماء',    icon: '⛈️', theme: 'storm',       diff: 2.10, diffLabel: 'ناري+',   hasPower: false, segs: 8 },
+          { name: 'قلعة الليل',    icon: '🏰', theme: 'nightforest', diff: 2.13, diffLabel: 'ملحمي',   hasPower: true,  segs: 9 },
+          { name: 'بوابة النجوم',  icon: '🌠', theme: 'starry',      diff: 2.15, diffLabel: 'ملحمي+',  hasPower: false, segs: 9 },
+          { name: 'عرش الأبطال',   icon: '🏆', theme: 'starry',      diff: 2.18, diffLabel: 'أسطورة!', hasPower: true,  segs: 9 }
         ];
         const enemyTypesPool = ['beetle', 'fast', 'spiky', 'hopper'];
         extraConfigs.forEach((cfg, k) => {
@@ -1634,7 +1644,7 @@
             }
 
             if (!isLast) {
-              const gapW = 118 + Math.min(48, (stNum - 10) * 4);
+              const gapW = 118 + Math.min(54, (stNum - 10) * 3);
               const mpW = Math.max(66, 82 - Math.floor((stNum - 10) / 3) * 4);
               const mpMin = curX + segLen + 6;
               const mpMax = curX + segLen + gapW - mpW - 6;
@@ -1644,7 +1654,7 @@
                   y: 204 - ((sIdx + k) % 3) * 8,
                   w: mpW, h: 18,
                   minX: mpMin, maxX: mpMax,
-                  vx: 112 + (stNum - 10) * 5
+                  vx: Math.min(176, 112 + (stNum - 10) * 4)
                 });
               }
               coins.push([curX + segLen + Math.round(gapW / 2), 162]);
@@ -1698,7 +1708,7 @@
           let needed = minTarget - lv.length;
           let chunkIdx = 0;
           while (addLen < needed) {
-            const gapW = idx < 2 ? 84 : 112 + Math.min(44, idx * 2);
+            const gapW = idx < 2 ? 84 : 112 + Math.min(54, idx * 2);
             const remaining = Math.max(120, needed - addLen);
             const segW = remaining < 320 ? Math.max(150, remaining - gapW) : (260 + ((idx + chunkIdx) % 3) * 25);
             const gStart = cutX + addLen + gapW;
@@ -1716,7 +1726,7 @@
                   y: 204 - ((idx + chunkIdx) % 3) * 8,
                   w: mpW, h: 18,
                   minX: mpMin, maxX: mpMax,
-                  vx: 80 + idx * 3
+                  vx: Math.min(172, 80 + idx * 3)
                 });
               }
             }
@@ -1923,7 +1933,7 @@
         if (pipes.length > 0) {
           const indices = pipes.map((_, i) => i).sort(() => Math.random() - 0.5);
           const maxPlants = Math.max(1, pipes.length - 1);
-          const chance = Math.min(0.62, 0.34 + levelIndex * 0.015);
+          const chance = Math.min(0.68, 0.34 + levelIndex * 0.012);
           let count = 0;
           for (const pi of indices) {
             if (count >= maxPlants) break;
@@ -1933,7 +1943,7 @@
                 pipeX: p.x, pipeY: p.y, pipeW: p.w,
                 maxH: 38, height: 0,
                 phase: Math.random() * 6,
-                cycle: Math.max(3.5, 5.2 - levelIndex * 0.07),
+                cycle: Math.max(3.1, 5.2 - levelIndex * 0.065),
                 hiddenTimer: 0
               });
               count++;
@@ -1944,7 +1954,7 @@
             plants.push({
               pipeX: p.x, pipeY: p.y, pipeW: p.w,
               maxH: 38, height: 0, phase: Math.random() * 4,
-              cycle: Math.max(3.5, 5.2 - levelIndex * 0.07),
+              cycle: Math.max(3.1, 5.2 - levelIndex * 0.065),
               hiddenTimer: 0
             });
           }
@@ -2067,7 +2077,7 @@
           const done = !!saveData.cleared[idx];
           const unlocked = isStageUnlocked(idx);
           b.className = 'lvl-btn' + (idx === levelIndex ? ' selected' : '') + (done ? ' done' : '') + (!unlocked ? ' locked-stage' : '');
-          const diffColor = idx < 4 ? '#4ade80' : idx < 9 ? '#facc15' : idx < 14 ? '#fb923c' : '#f43f5e';
+          const diffColor = idx < 5 ? '#4ade80' : idx < 11 ? '#facc15' : idx < 18 ? '#fb923c' : idx < 24 ? '#f43f5e' : '#c084fc';
           b.innerHTML = `<span class="lvl-num">${idx + 1}</span><span>${unlocked ? (lv.icon + (done ? '⭐' : '')) : '🔒'}</span><small>${unlocked ? lv.name : 'مقفول'}</small><span class="diff-tag" style="color:${unlocked ? diffColor : '#64748b'}">${unlocked ? lv.diffLabel : 'عدّي ' + idx}</span>`;
           if (!unlocked || saveData.globalLives <= 0) b.disabled = true;
           b.addEventListener('click', () => {
@@ -2404,8 +2414,8 @@
           for (const f of snowflakes) {
             if (level.theme === 'storm') {
               f.x -= 95 * dt; f.y += (f.vy * 4.2 + 120) * dt;
-              if (f.y > VIEW_H + 8) { f.y = -10; f.x = Math.random() * 960; }
-              if (f.x < -10) f.x = 940;
+              if (f.y > VIEW_H + 8) { f.y = -10; f.x = Math.random() * (viewW + 160); }
+              if (f.x < -10) f.x = viewW + 120;
             } else if (level.theme === 'lava') {
               f.x += f.vx * dt; f.y -= (f.vy * 0.9) * dt;
               if (f.y < -10) { f.y = VIEW_H + 6; f.x = Math.random() * 900; }
@@ -2777,7 +2787,7 @@
               e.hopTimer -= dt;
               if (e.hopTimer <= 0) {
                 e.vy = -370;
-                e.hopTimer = Math.max(0.55, 1.35 - ((level.diff || 1) - 1) * 0.7);
+                e.hopTimer = Math.max(0.5, 1.35 - ((level.diff || 1) - 1) * 0.65);
               }
             } else {
               e.vy += 1080 * dt;
@@ -2843,7 +2853,7 @@
             gameState = 'win';
             showOverlay({
               badge: '👑',
-              title: 'أسطورة! بطل الـ 20 دور!',
+              title: 'أسطورة! بطل الـ 30 دور!',
               desc: 'غلبت كل الحشرات وخلصت أصعب دور بنجاح!',
               btnLabel: 'العب من الأول',
               showMenuChrome: true,

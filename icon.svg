@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="star" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#sky)"/>
+  <!-- Clouds -->
+  <circle cx="110" cy="128" r="34" fill="#fff" opacity="0.85"/>
+  <circle cx="148" cy="116" r="42" fill="#fff" opacity="0.85"/>
+  <circle cx="188" cy="130" r="30" fill="#fff" opacity="0.85"/>
+  <!-- Hill -->
+  <path d="M0 390 Q160 310 300 375 Q410 320 512 380 L512 512 L0 512 Z" fill="#22c55e"/>
+  <path d="M0 430 L512 430 L512 512 L0 512 Z" fill="#92400e"/>
+  <rect x="0" y="420" width="512" height="22" fill="#16a34a"/>
+  <!-- Golden Star -->
+  <polygon points="256,118 292,202 384,210 314,270 336,360 256,312 176,360 198,270 128,210 220,202"
+           fill="url(#star)" stroke="#b45309" stroke-width="14" stroke-linejoin="round"/>
+  <!-- Cute Eyes -->
+  <ellipse cx="228" cy="240" rx="13" ry="18" fill="#0f172a"/>
+  <ellipse cx="284" cy="240" rx="13" ry="18" fill="#0f172a"/>
+  <circle cx="224" cy="233" r="5" fill="#fff"/>
+  <circle cx="280" cy="233" r="5" fill="#fff"/>
+  <!-- Smile -->
+  <path d="M232 272 Q256 294 280 272" fill="none" stroke="#78350f" stroke-width="9" stroke-linecap="round"/>
+</svg>

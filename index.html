@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="مغامرة النجم" />
-  <meta name="description" content="لعبة منصات عربية زي ماريو بـ 10 أدوار بتزيد صعوبتها بالتدريج وقوات خارقة نادرة — تشتغل على الموبايل وأوفلاين!" />
+  <meta name="description" content="لعبة منصات عربية زي ماريو بـ 20 دور متدرج الصعوبة وقوات خارقة عشوائية وعملاق ونبتة الوحش و5 قلوب محاولات!" />
   <title>مغامرة النجم ⭐</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
@@ -298,6 +298,40 @@
       grid-template-columns: repeat(5, 1fr);
       gap: 5px;
       margin-top: 2px;
+      max-height: 185px;
+      overflow-y: auto;
+      padding: 2px;
+      scrollbar-width: thin;
+    }
+    .lvl-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .primary-btn:disabled {
+      opacity: 0.85;
+      cursor: not-allowed;
+      background: linear-gradient(135deg, #475569, #334155);
+      box-shadow: 0 4px 0 #0f172a;
+      color: #fde047;
+      animation: none;
+    }
+    .lives-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      background: rgba(219, 39, 119, 0.24);
+      border: 1px solid rgba(244, 114, 182, 0.55);
+      color: #fbcfe8;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+    }
+    .lives-pill.empty {
+      background: rgba(220, 38, 38, 0.35);
+      border-color: rgba(248, 113, 113, 0.75);
+      color: #fecaca;
     }
     .lvl-btn {
       appearance: none;
@@ -503,7 +537,8 @@
     <!-- Top HUD -->
     <div class="hud">
       <div class="hud-group">
-        <span id="hudHearts" class="hearts" aria-label="القلوب">❤️❤️❤️</span>
+        <span id="hudHearts" class="hearts" aria-label="قلوب الدور">❤️❤️❤️</span>
+        <span id="hudGlobalLives" class="lives-pill" title="قلوب الأدوار كلها (5 قلوب - كل قلب يرجع في 5 دقائق)">💖 5/5</span>
         <span class="stat-pill">🪙 <span id="hudCoins">0</span></span>
         <span class="stat-pill">⭐ <span id="hudScore">0</span></span>
         <span id="hudAmmo" class="stat-pill">🔥 5/5</span>
@@ -511,7 +546,7 @@
       <div class="hud-group">
         <button id="btnInstallTop" type="button" class="icon-btn install-pill hidden" aria-label="تثبيت اللعبة">📲 تثبيت</button>
         <button id="btnLevels" type="button" class="icon-btn" title="اختيار الدور">
-          <span id="hudLevel">دور 1/6</span> ▾
+          <span id="hudLevel">دور 1/20</span> ▾
         </button>
         <button id="btnSound" type="button" class="icon-btn" aria-label="الصوت">🔊</button>
         <button id="btnRestart" type="button" class="icon-btn" aria-label="إعادة">↻</button>
@@ -527,15 +562,16 @@
         <div class="card">
           <div id="overlayBadge" class="card-badge">🌟</div>
           <h1 id="overlayTitle">مغامرة النجم</h1>
-          <p id="overlayDesc">10 أدوار بتزيد صعوبتها بالتدريج — اضرب الحشرات ووصل للعلم!</p>
+          <p id="overlayDesc">20 دور بتزيد صعوبتها بالتدريج — قوات خارقة عشوائية ونبتة الوحش!</p>
 
           <div id="menuMeta" class="menu-meta">
             <span class="menu-chip">🏆 أعلى نتيجة: <span id="metaBest">0</span></span>
-            <span class="menu-chip">⭐ المكتمل: <span id="metaCleared">0/10</span></span>
+            <span class="menu-chip">💖 المحاولات: <span id="metaLives">5/5</span></span>
+            <span class="menu-chip">⭐ المكتمل: <span id="metaCleared">0/20</span></span>
           </div>
 
           <div id="menuTabs" class="menu-tabs">
-            <button type="button" class="tab-btn active" data-tab="levels">🗺️ الأدوار (10)</button>
+            <button type="button" class="tab-btn active" data-tab="levels">🗺️ الأدوار (20)</button>
             <button type="button" class="tab-btn" data-tab="guide">⚡ القوات والحشرات</button>
           </div>
 
@@ -545,8 +581,8 @@
 
           <div id="panelGuide" class="tab-panel">
             <div class="guide-grid">
-              <div class="guide-card"><strong>🔥 الضرب والقوات</strong>الضرب: 5 طلقات (لو خلص اجمع 3 عملات)<br>🛡️ حماية · ⚡ سرعة · 🔥 ثلاثي · 🧲 مغناطيس</div>
-              <div class="guide-card"><strong>🐛 الحشرات</strong>🔴 عادية · ⚫ سريعة · 🐝 نحلة<br>🟣 شوكية (اضربها!) · 🟢 قافزة!</div>
+              <div class="guide-card"><strong>⚡ القوات (عشوائية)</strong>🦖 عملاق (يكبّرك ونطة أعلى!) · 🛡️ حماية<br>⚡ سرعة · 🔥 ثلاثي · 🧲 مغناطيس · ❤️ قلب</div>
+              <div class="guide-card"><strong>🐛 الوحوش والقلوب</strong>🔴⚫🐝🟣🟢 + 🌿 نبتة الوحش في المواسير<br>💖 5 قلوب (كل قلب يرجع في 5 دقائق)</div>
             </div>
           </div>
 
@@ -655,6 +691,8 @@
       const canvas = document.getElementById('gameCanvas');
       const ctx = canvas.getContext('2d');
       const hudHearts = document.getElementById('hudHearts');
+      const hudGlobalLives = document.getElementById('hudGlobalLives');
+      const metaLives = document.getElementById('metaLives');
       const hudCoins = document.getElementById('hudCoins');
       const hudScore = document.getElementById('hudScore');
       const hudAmmo = document.getElementById('hudAmmo');
@@ -702,14 +740,113 @@
       // ============================================================
       // Local Save (Best Score & Completed Levels)
       // ============================================================
+      const GLOBAL_MAX_LIVES = 5;
+      const LIFE_REGEN_MS = 5 * 60 * 1000; // 5 minutes per heart
       const SAVE_KEY = 'star_adventure_save_v2';
-      let saveData = { best: 0, cleared: {} };
+      let saveData = { best: 0, cleared: {}, globalLives: GLOBAL_MAX_LIVES, nextLifeAt: 0 };
       try {
         const raw = localStorage.getItem(SAVE_KEY);
-        if (raw) saveData = { best: 0, cleared: {}, ...JSON.parse(raw) };
+        if (raw) {
+          saveData = { best: 0, cleared: {}, globalLives: GLOBAL_MAX_LIVES, nextLifeAt: 0, ...JSON.parse(raw) };
+          if (typeof saveData.globalLives !== 'number' || isNaN(saveData.globalLives)) saveData.globalLives = GLOBAL_MAX_LIVES;
+          saveData.globalLives = Math.max(0, Math.min(GLOBAL_MAX_LIVES, Math.floor(saveData.globalLives)));
+          if (typeof saveData.nextLifeAt !== 'number' || isNaN(saveData.nextLifeAt)) saveData.nextLifeAt = 0;
+        }
       } catch (_) {}
       function persistSave() {
         try { localStorage.setItem(SAVE_KEY, JSON.stringify(saveData)); } catch (_) {}
+      }
+      function formatMMSS(ms) {
+        const total = Math.max(0, Math.ceil(ms / 1000));
+        const m = Math.floor(total / 60);
+        const sec = total % 60;
+        return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+      }
+      function syncGlobalLives() {
+        const now = Date.now();
+        let changed = false;
+        if (saveData.globalLives < GLOBAL_MAX_LIVES) {
+          if (!saveData.nextLifeAt || saveData.nextLifeAt <= 0) {
+            saveData.nextLifeAt = now + LIFE_REGEN_MS;
+            changed = true;
+          } else {
+            while (saveData.globalLives < GLOBAL_MAX_LIVES && now >= saveData.nextLifeAt) {
+              saveData.globalLives++;
+              changed = true;
+              if (saveData.globalLives < GLOBAL_MAX_LIVES) {
+                saveData.nextLifeAt += LIFE_REGEN_MS;
+              } else {
+                saveData.nextLifeAt = 0;
+              }
+            }
+          }
+        } else if (saveData.nextLifeAt !== 0) {
+          saveData.nextLifeAt = 0;
+          changed = true;
+        }
+        if (changed) persistSave();
+        return changed;
+      }
+      function consumeGlobalLife() {
+        syncGlobalLives();
+        if (saveData.globalLives > 0) {
+          const wasFull = saveData.globalLives === GLOBAL_MAX_LIVES;
+          saveData.globalLives--;
+          if (wasFull || !saveData.nextLifeAt) {
+            saveData.nextLifeAt = Date.now() + LIFE_REGEN_MS;
+          }
+          persistSave();
+        }
+      }
+      function updateGlobalLivesUI() {
+        const gained = syncGlobalLives();
+        const leftMs = saveData.globalLives < GLOBAL_MAX_LIVES ? Math.max(0, saveData.nextLifeAt - Date.now()) : 0;
+        const timerStr = leftMs > 0 ? ` · ${formatMMSS(leftMs)}` : '';
+        hudGlobalLives.textContent = `💖 ${saveData.globalLives}/${GLOBAL_MAX_LIVES}${timerStr}`;
+        hudGlobalLives.classList.toggle('empty', saveData.globalLives <= 0);
+        metaLives.textContent = `${saveData.globalLives}/${GLOBAL_MAX_LIVES}${timerStr}`;
+        if (gained && saveData.globalLives === 1 && gameState === 'locked') {
+          SFX.powerup();
+        }
+        if (saveData.globalLives <= 0 && !overlay.classList.contains('hidden')) {
+          overlayBtn.disabled = true;
+          overlayBtn.textContent = `⏳ قلب جديد بعد ${formatMMSS(leftMs)}`;
+          levelsGrid.querySelectorAll('button').forEach(b => b.disabled = true);
+        } else if (overlayBtn.disabled && saveData.globalLives > 0) {
+          overlayBtn.disabled = false;
+          if (gameState === 'locked' || gameState === 'title') {
+            gameState = 'title';
+            overlayTitle.textContent = 'مغامرة النجم';
+            overlayBadge.textContent = '🌟';
+            overlayDesc.textContent = 'رجعلك قلب جديد! جاهز تكمل المغامرة؟';
+            overlayBtn.textContent = `▶ ابدأ دور ${levelIndex + 1} (${levels[levelIndex].name})`;
+            levelsGrid.style.display = '';
+            menuTabs.style.display = 'flex';
+            panelLevels.style.display = '';
+            panelGuide.style.display = '';
+            renderLevelsGrid();
+          } else if (gameState === 'gameover') {
+            overlayBtn.textContent = 'أعد الدور';
+          }
+          levelsGrid.querySelectorAll('button').forEach(b => b.disabled = false);
+        }
+      }
+      function showNoLivesOverlay() {
+        gameState = 'locked';
+        syncGlobalLives();
+        const leftMs = Math.max(0, saveData.nextLifeAt - Date.now());
+        showOverlay({
+          badge: '💔',
+          title: 'خلصت الـ 5 قلوب!',
+          desc: 'اللعب اتقفل مؤقتاً — كل قلب بيرجع تلقائي بعد 5 دقائق (من الأول للخامس).',
+          btnLabel: `⏳ قلب جديد بعد ${formatMMSS(leftMs)}`,
+          showMenuChrome: true,
+          showLevels: false,
+          showStats: true,
+          showMenuBtn: false
+        });
+        overlayBtn.disabled = true;
+        updateGlobalLivesUI();
       }
 
       // ============================================================
@@ -794,12 +931,17 @@
       // Power-Up Meta
       // ============================================================
       const POWER_META = {
+        giant:  { icon: '🦖', label: 'عملاق', color: '#a3e635', bg: '#4d7c0f', dur: 8 },
         shield: { icon: '🛡️', label: 'حماية', color: '#06b6d4', bg: '#0891b2', dur: 7 },
         speed:  { icon: '⚡', label: 'سرعة',  color: '#facc15', bg: '#ca8a04', dur: 6 },
         triple: { icon: '🔥', label: 'ثلاثي', color: '#f97316', bg: '#ea580c', dur: 7 },
         magnet: { icon: '🧲', label: 'مغناطيس', color: '#ec4899', bg: '#db2777', dur: 8 },
         heart:  { icon: '❤️', label: 'قلب',   color: '#f43f5e', bg: '#e11d48', dur: 0 }
       };
+      const POWER_POOL = ['giant', 'giant', 'shield', 'speed', 'triple', 'magnet', 'heart'];
+      function pickRandomPower() {
+        return POWER_POOL[Math.floor(Math.random() * POWER_POOL.length)];
+      }
 
       // ============================================================
       // Game Constants
@@ -812,7 +954,7 @@
       const FIREBALL_SPEED = 435;
       const COYOTE_TIME = 0.13;
       const JUMP_BUFFER = 0.13;
-      const MAX_HEARTS = 4;
+      const MAX_HEARTS = 3;
       const MAX_AMMO = 5;
       const COINS_TO_REFILL = 3;
 
@@ -831,7 +973,7 @@
       // 6 Handcrafted Stages (أدوار) with Superpowers!
       // ============================================================
       function createLevels() {
-        return [
+        const list20 = [
           {
             name: 'الحديقة',
             icon: '🌳',
@@ -942,7 +1084,7 @@
               { x: 300, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 460, y: 164, w: 120, h: 28, type: 'brick' },
               { x: 880, y: 192, w: 120, h: 28, type: 'brick' },
-              { x: 920, y: 108, w: 40, h: 36, type: 'power', reward: 'shield' },
+              { x: 920, y: 108, w: 40, h: 36, type: 'power', reward: 'random' },
               { x: 1060, y: 142, w: 120, h: 28, type: 'brick' },
               { x: 1520, y: 192, w: 160, h: 28, type: 'brick' },
               { x: 1580, y: 108, w: 40, h: 36, type: 'q', reward: 'coin' },
@@ -1051,7 +1193,7 @@
               { x: 460, y: 184, w: 120, h: 28, type: 'brick' },
               { x: 840, y: 172, w: 120, h: 28, type: 'brick' },
               { x: 1000, y: 132, w: 120, h: 28, type: 'brick' },
-              { x: 1040, y: 58, w: 40, h: 36, type: 'power', reward: 'speed' },
+              { x: 1040, y: 58, w: 40, h: 36, type: 'power', reward: 'random' },
               { x: 1460, y: 190, w: 160, h: 28, type: 'brick' },
               { x: 1520, y: 104, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 2090, y: 180, w: 120, h: 28, type: 'brick' },
@@ -1159,7 +1301,7 @@
               { x: 390, y: 160, w: 120, h: 28, type: 'brick' },
               { x: 800, y: 186, w: 120, h: 28, type: 'brick' },
               { x: 960, y: 140, w: 120, h: 28, type: 'brick' },
-              { x: 1000, y: 58, w: 40, h: 36, type: 'power', reward: 'triple' },
+              { x: 1000, y: 58, w: 40, h: 36, type: 'power', reward: 'random' },
               { x: 1400, y: 184, w: 160, h: 28, type: 'brick' },
               { x: 1600, y: 144, w: 100, h: 28, type: 'brick' },
               { x: 2020, y: 182, w: 140, h: 28, type: 'brick' },
@@ -1332,7 +1474,7 @@
               { x: 780, y: 184, w: 120, h: 28, type: 'brick' },
               { x: 940, y: 136, w: 120, h: 28, type: 'brick' },
               { x: 1370, y: 184, w: 150, h: 28, type: 'brick' },
-              { x: 1425, y: 96, w: 40, h: 36, type: 'power', reward: 'shield' },
+              { x: 1425, y: 96, w: 40, h: 36, type: 'power', reward: 'random' },
               { x: 1960, y: 176, w: 140, h: 28, type: 'brick' },
               { x: 2140, y: 134, w: 120, h: 28, type: 'brick' },
               { x: 2180, y: 58, w: 40, h: 36, type: 'q', reward: 'coin' },
@@ -1381,6 +1523,237 @@
             flagX: 3160
           }
         ];
+        const extraConfigs = [
+          { name: 'إعصار',       icon: '🌪️', theme: 'storm',       diff: 1.66, diffLabel: 'صعب+',    hasPower: false, segs: 5 },
+          { name: 'كهف الحمم',   icon: '🔥', theme: 'lava',        diff: 1.70, diffLabel: 'محترفين', hasPower: true,  segs: 5 },
+          { name: 'قمة الثلج',   icon: '🏔️', theme: 'snow',        diff: 1.74, diffLabel: 'محترفين', hasPower: false, segs: 6 },
+          { name: 'غابة الليل',  icon: '🦉', theme: 'nightforest', diff: 1.77, diffLabel: 'خطير',    hasPower: true,  segs: 6 },
+          { name: 'غضب البركان', icon: '🌋', theme: 'lava',        diff: 1.80, diffLabel: 'خطير+',   hasPower: false, segs: 6 },
+          { name: 'كثبان النار', icon: '🏜️', theme: 'desert',      diff: 1.83, diffLabel: 'شرس',     hasPower: true,  segs: 6 },
+          { name: 'الرعد',       icon: '⚡', theme: 'storm',       diff: 1.86, diffLabel: 'شرس+',    hasPower: false, segs: 7 },
+          { name: 'وادي الظل',   icon: '🌑', theme: 'nightforest', diff: 1.89, diffLabel: 'أسطوري',  hasPower: true,  segs: 7 },
+          { name: 'قصر الحمم',   icon: '🏯', theme: 'lava',        diff: 1.92, diffLabel: 'أسطوري+', hasPower: false, segs: 7 },
+          { name: 'عرش النجوم',  icon: '💎', theme: 'starry',      diff: 1.96, diffLabel: 'مستحيل!', hasPower: true,  segs: 7 }
+        ];
+        const enemyTypesPool = ['beetle', 'fast', 'spiky', 'hopper'];
+        extraConfigs.forEach((cfg, k) => {
+          const stNum = 11 + k;
+          const ground = [];
+          const blocks = [];
+          const pipes = [];
+          const movingPlatforms = [];
+          const coins = [];
+          const enemies = [];
+          let curX = 0;
+          const segCount = cfg.segs;
+          for (let sIdx = 0; sIdx < segCount; sIdx++) {
+            const isFirst = sIdx === 0;
+            const isLast = sIdx === segCount - 1;
+            const segLen = isFirst ? 520 : isLast ? 760 : 410 + ((sIdx + k) % 3) * 35;
+            ground.push([curX, curX + segLen]);
+
+            if (isFirst) {
+              blocks.push({ x: curX + 220, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' });
+              blocks.push({ x: curX + 260, y: 196, w: 40, h: 36, type: 'brick' });
+              blocks.push({ x: curX + 300, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' });
+              coins.push([curX + 360, 236], [curX + 400, 236]);
+            } else if (!isLast) {
+              blocks.push({ x: curX + 85, y: 184, w: 120, h: 28, type: 'brick' });
+              coins.push([curX + 105, 152], [curX + 145, 152], [curX + 185, 152]);
+              if (cfg.hasPower && sIdx === Math.floor(segCount / 2)) {
+                blocks.push({ x: curX + 125, y: 98, w: 40, h: 36, type: 'power', reward: 'random' });
+              } else {
+                blocks.push({ x: curX + 250, y: 140, w: 80, h: 28, type: 'brick' });
+                coins.push([curX + 275, 108], [curX + 310, 108]);
+              }
+            } else {
+              blocks.push({ x: curX + 110, y: 182, w: 140, h: 28, type: 'brick' });
+              coins.push([curX + 135, 150], [curX + 180, 150], [curX + 225, 150]);
+              blocks.push({ x: curX + 360, y: 244, w: 40, h: 36, type: 'stone' });
+              blocks.push({ x: curX + 400, y: 208, w: 40, h: 72, type: 'stone' });
+              blocks.push({ x: curX + 440, y: 172, w: 40, h: 108, type: 'stone' });
+              blocks.push({ x: curX + 480, y: 136, w: 40, h: 144, type: 'stone' });
+              coins.push([curX + 420, 102], [curX + 460, 102]);
+            }
+
+            if (isFirst || sIdx % 2 === 1 || isLast) {
+              const px = isLast ? curX + 36 : curX + segLen - 84;
+              const ph = 58 + ((sIdx + k) % 3) * 8;
+              pipes.push({ x: px, y: GROUND_Y - ph, w: 56, h: ph });
+            }
+
+            const startPad = isFirst ? 210 : 30;
+            const endPad = isLast ? 430 : 105;
+            const patrolMin = curX + startPad;
+            const patrolMax = curX + segLen - endPad;
+            if (patrolMax > patrolMin + 60) {
+              const eCount = isFirst ? 2 : isLast ? 3 : (sIdx % 2 === 0 && stNum >= 14 ? 3 : 2);
+              for (let ei = 0; ei < eCount; ei++) {
+                const et = enemyTypesPool[(stNum + sIdx + ei) % enemyTypesPool.length];
+                const ex = patrolMin + ((patrolMax - patrolMin) * (ei + 0.5)) / eCount;
+                enemies.push({ type: et, x: Math.round(ex), minX: patrolMin, maxX: patrolMax, y: GROUND_Y });
+              }
+            }
+
+            if (!isLast) {
+              const gapW = 118 + Math.min(48, (stNum - 10) * 4);
+              const mpW = Math.max(66, 82 - Math.floor((stNum - 10) / 3) * 4);
+              const mpMin = curX + segLen + 6;
+              const mpMax = curX + segLen + gapW - mpW - 6;
+              if (mpMax > mpMin + 10) {
+                movingPlatforms.push({
+                  x: mpMin + 6,
+                  y: 204 - ((sIdx + k) % 3) * 8,
+                  w: mpW, h: 18,
+                  minX: mpMin, maxX: mpMax,
+                  vx: 112 + (stNum - 10) * 5
+                });
+              }
+              coins.push([curX + segLen + Math.round(gapW / 2), 162]);
+              enemies.push({
+                type: 'bee',
+                x: curX + segLen + Math.round(gapW / 2) - 14,
+                minX: curX + segLen - 30,
+                maxX: curX + segLen + gapW + 10,
+                y: 138 + ((sIdx + k) % 2) * 14
+              });
+              curX += segLen + gapW;
+            } else {
+              curX += segLen;
+            }
+          }
+          list20.push({
+            name: cfg.name,
+            icon: cfg.icon,
+            theme: cfg.theme,
+            diff: cfg.diff,
+            diffLabel: cfg.diffLabel,
+            length: curX + 40,
+            ground, blocks, pipes, movingPlatforms, pickups: [], coins, enemies,
+            flagX: curX - 160
+          });
+        });
+
+        // Ensure EVERY stage 1..20 is progressively longer with rich playable sections!
+        const eExtendPool = ['beetle', 'fast', 'spiky', 'hopper'];
+        for (let idx = 0; idx < list20.length; idx++) {
+          const lv = list20[idx];
+          const minTarget = idx === 0 ? 2420 : Math.max(2420 + idx * 175, list20[idx - 1].length + 140);
+          if (lv.length >= minTarget) continue;
+          const stones = lv.blocks.filter(b => b.type === 'stone');
+          const stairsLeft = stones.length ? Math.min(...stones.map(b => b.x)) : (lv.flagX - 220);
+          const cutX = stairsLeft - 24;
+          const lastSeg = lv.ground[lv.ground.length - 1];
+          const lastStart = lastSeg[0];
+          const lastEnd = lastSeg[1];
+          // Split right before stairs ONLY if there's enough solid ground before it
+          if (cutX <= lastStart + 30) continue;
+
+          // Build new playable chunks to insert at cutX
+          let addLen = 0;
+          const newGround = [];
+          const newBlocks = [];
+          const newPipes = [];
+          const newPlatforms = [];
+          const newCoins = [];
+          const newEnemies = [];
+          let needed = minTarget - lv.length;
+          let chunkIdx = 0;
+          while (addLen < needed) {
+            const gapW = idx < 2 ? 84 : 112 + Math.min(44, idx * 2);
+            const remaining = Math.max(120, needed - addLen);
+            const segW = remaining < 320 ? Math.max(150, remaining - gapW) : (260 + ((idx + chunkIdx) % 3) * 25);
+            const gStart = cutX + addLen + gapW;
+            const gEnd = gStart + segW;
+            newGround.push([gStart, gEnd]);
+
+            // Moving platform across larger gaps
+            if (gapW > 95) {
+              const mpW = Math.max(66, 86 - Math.floor(idx / 5) * 4);
+              const mpMin = cutX + addLen + 6;
+              const mpMax = gStart - mpW - 6;
+              if (mpMax > mpMin + 8) {
+                newPlatforms.push({
+                  x: mpMin + 4,
+                  y: 204 - ((idx + chunkIdx) % 3) * 8,
+                  w: mpW, h: 18,
+                  minX: mpMin, maxX: mpMax,
+                  vx: 80 + idx * 3
+                });
+              }
+            }
+            newCoins.push([cutX + addLen + Math.round(gapW / 2), 160]);
+
+            // Bricks, coins, and occasional pipe on new ground
+            if (segW >= 200) {
+              newBlocks.push({ x: gStart + 50, y: 186, w: 110, h: 28, type: 'brick' });
+              newBlocks.push({ x: gStart + 85, y: 102, w: 40, h: 36, type: 'q', reward: 'coin' });
+              newCoins.push([gStart + 65, 152], [gStart + 105, 152], [gStart + 145, 152]);
+            } else {
+              newCoins.push([gStart + Math.round(segW / 2), 232]);
+            }
+            const hasPipe = chunkIdx % 2 === 0;
+            const canPipe = hasPipe && (segW >= 220);
+            if (canPipe) {
+              const ph = 56 + ((idx + chunkIdx) % 3) * 8;
+              newPipes.push({ x: gEnd - 78, y: GROUND_Y - ph, w: 56, h: ph });
+            }
+
+            // Progressive enemies on the added stretch
+            const pMin = gStart + 22;
+            const pMax = canPipe ? gEnd - 114 : gEnd - 34;
+            if (pMax > pMin + 55) {
+              const eCount = idx >= 11 ? 3 : idx >= 3 ? 2 : 1;
+              for (let ei = 0; ei < eCount; ei++) {
+                const et = idx === 0 ? 'beetle' : idx === 1 ? (ei % 2 ? 'spiky' : 'beetle') : eExtendPool[(idx + chunkIdx + ei) % eExtendPool.length];
+                const ex = Math.round(pMin + ((pMax - pMin) * (ei + 0.5)) / eCount);
+                newEnemies.push({ type: et, x: ex, minX: pMin, maxX: pMax, y: GROUND_Y });
+              }
+            }
+            if (idx >= 2 || chunkIdx === 0) {
+              newEnemies.push({
+                type: 'bee',
+                x: cutX + addLen + Math.round(gapW / 2) - 14,
+                minX: cutX + addLen - 20,
+                maxX: gStart + 10,
+                y: 144 + ((idx + chunkIdx) % 2) * 14
+              });
+            }
+
+            addLen += gapW + segW;
+            chunkIdx++;
+          }
+
+          // Shift everything at or after cutX to the right by addLen
+          const shift = addLen + 40; // small landing buffer after final gap
+          lv.ground[lv.ground.length - 1] = [lastStart, cutX];
+          lv.ground.push(...newGround);
+          lv.ground.push([cutX + shift - 40, lastEnd + shift]);
+
+          // Clamp any pre-existing enemies whose maxX crossed cutX
+          for (const e of lv.enemies) {
+            if (e.x >= cutX) {
+              e.x += shift; e.minX += shift; e.maxX += shift;
+            } else if (e.maxX > cutX - 30) {
+              e.maxX = Math.max(e.minX + 20, cutX - 34);
+              if (e.x > e.maxX) e.x = e.maxX;
+            }
+          }
+          for (const b of lv.blocks) if (b.x >= cutX) b.x += shift;
+          for (const p of lv.pipes) if (p.x >= cutX) p.x += shift;
+          for (const c of lv.coins) if (c[0] >= cutX) c[0] += shift;
+          for (const pk of lv.pickups) if (pk.x >= cutX) pk.x += shift;
+
+          lv.blocks.push(...newBlocks);
+          lv.pipes.push(...newPipes);
+          lv.movingPlatforms.push(...newPlatforms);
+          lv.coins.push(...newCoins);
+          lv.enemies.push(...newEnemies);
+          lv.flagX += shift;
+          lv.length += shift;
+        }
+        return list20;
+
       }
 
       // ============================================================
@@ -1414,7 +1787,8 @@
       let snowflakes = [];
 
       // Active superpower timers (seconds remaining)
-      let powers = { shield: 0, speed: 0, triple: 0, magnet: 0 };
+      let powers = { giant: 0, shield: 0, speed: 0, triple: 0, magnet: 0 };
+      let plants = [];
       let ammo = MAX_AMMO;
       let refillCoins = 0;
 
@@ -1458,11 +1832,41 @@
           score = 0;
           coinsCollected = 0;
           hearts = 3;
-          powers = { shield: 0, speed: 0, triple: 0, magnet: 0 };
+          powers = { giant: 0, shield: 0, speed: 0, triple: 0, magnet: 0 };
         }
         player = createPlayer();
         blocks = level.blocks.map(b => ({ ...b, used: false, bumpY: 0 }));
         pipes = level.pipes.map(p => ({ ...p }));
+        plants = [];
+        if (pipes.length > 0) {
+          const indices = pipes.map((_, i) => i).sort(() => Math.random() - 0.5);
+          const maxPlants = Math.max(1, pipes.length - 1);
+          const chance = Math.min(0.62, 0.34 + levelIndex * 0.015);
+          let count = 0;
+          for (const pi of indices) {
+            if (count >= maxPlants) break;
+            if (Math.random() < chance) {
+              const p = pipes[pi];
+              plants.push({
+                pipeX: p.x, pipeY: p.y, pipeW: p.w,
+                maxH: 38, height: 0,
+                phase: Math.random() * 6,
+                cycle: Math.max(3.5, 5.2 - levelIndex * 0.07),
+                hiddenTimer: 0
+              });
+              count++;
+            }
+          }
+          if (count === 0 && levelIndex >= 1 && Math.random() < 0.72) {
+            const p = pipes[indices[0]];
+            plants.push({
+              pipeX: p.x, pipeY: p.y, pipeW: p.w,
+              maxH: 38, height: 0, phase: Math.random() * 4,
+              cycle: Math.max(3.5, 5.2 - levelIndex * 0.07),
+              hiddenTimer: 0
+            });
+          }
+        }
         movingPlatforms = level.movingPlatforms.map(mp => ({ ...mp, prevX: mp.x }));
         coins = level.coins.map(([x, y], i) => ({ x, y, r: 9, collected: false, phase: i * 0.45 }));
         pickups = (level.pickups || []).map((pk, i) => ({
@@ -1512,6 +1916,7 @@
         hudCoins.textContent = coinsCollected;
         hudScore.textContent = score;
         hudLevel.textContent = `دور ${levelIndex + 1}/${levels.length}`;
+        updateGlobalLivesUI();
         if (ammo > 0) {
           hudAmmo.textContent = `🔥 ${ammo}/${MAX_AMMO}`;
           btnAttack.classList.remove('locked');
@@ -1545,7 +1950,7 @@
 
       function updatePowersBar() {
         const html = [];
-        for (const key of ['shield', 'speed', 'triple', 'magnet']) {
+        for (const key of ['giant', 'shield', 'speed', 'triple', 'magnet']) {
           if (powers[key] > 0) {
             const m = POWER_META[key];
             html.push(`<span class="power-chip" style="background:${m.bg}">${m.icon} ${m.label} ${Math.ceil(powers[key])}ث</span>`);
@@ -1563,8 +1968,11 @@
           b.className = 'lvl-btn' + (idx === levelIndex ? ' selected' : '') + (done ? ' done' : '');
           const diffColor = idx < 2 ? '#4ade80' : idx < 4 ? '#facc15' : idx < 7 ? '#fb923c' : '#f43f5e';
           b.innerHTML = `<span>${lv.icon}${done ? '⭐' : ''}</span><small>${idx + 1}. ${lv.name}</small><span class="diff-tag" style="color:${diffColor}">${lv.diffLabel}</span>`;
+          if (saveData.globalLives <= 0) b.disabled = true;
           b.addEventListener('click', () => {
             ensureAudio();
+            syncGlobalLives();
+            if (saveData.globalLives <= 0) { showNoLivesOverlay(); return; }
             loadLevel(idx, false);
             gameState = 'playing';
             hideOverlay();
@@ -1604,11 +2012,14 @@
       }
 
       function openStartMenu() {
+        syncGlobalLives();
+        if (saveData.globalLives <= 0) { showNoLivesOverlay(); return; }
         gameState = 'title';
+        overlayBtn.disabled = false;
         showOverlay({
           badge: '🌟',
           title: 'مغامرة النجم',
-          desc: '10 أدوار بتزيد صعوبتها بالتدريج — اختار دور وابدأ المغامرة!',
+          desc: '20 دور بتزيد صعوبتها بالتدريج — اختار دور وابدأ المغامرة!',
           btnLabel: `▶ ابدأ دور ${levelIndex + 1} (${levels[levelIndex].name})`,
           showMenuChrome: true,
           showLevels: true,
@@ -1619,6 +2030,8 @@
 
       overlayBtn.addEventListener('click', () => {
         ensureAudio();
+        syncGlobalLives();
+        if (saveData.globalLives <= 0) { showNoLivesOverlay(); return; }
         if (gameState === 'title') {
           loadLevel(levelIndex, false);
           gameState = 'playing';
@@ -1646,6 +2059,8 @@
 
       btnRestart.addEventListener('click', () => {
         ensureAudio();
+        syncGlobalLives();
+        if (saveData.globalLives <= 0) { showNoLivesOverlay(); return; }
         loadLevel(levelIndex, false);
         gameState = 'playing';
         hideOverlay();
@@ -1678,9 +2093,13 @@
         const m = POWER_META[kind];
         if (!m) return;
         if (kind === 'heart') {
-          hearts = Math.min(MAX_HEARTS, hearts + 1);
-          score += 100;
-          addPopup(x, y - 10, '+❤️ قلب!', '#fb7185');
+          if (hearts < MAX_HEARTS) {
+            hearts++;
+            score += 100;
+            addPopup(x, y - 10, '+❤️ قلب!', '#fb7185');
+          } else {
+            addPopup(x, y - 10, '❤️ قلوبك كاملة!', '#fda4af');
+          }
         } else {
           powers[kind] = Math.max(powers[kind], m.dur);
           score += 150;
@@ -1759,7 +2178,7 @@
             pickups.push({
               x: block.x + block.w / 2,
               y: block.y - 16,
-              kind: block.reward,
+              kind: block.reward === 'random' ? pickRandomPower() : block.reward,
               collected: false,
               emerging: true,
               vy: -260,
@@ -1767,7 +2186,7 @@
               phase: 0
             });
             SFX.powerup();
-            spawnBurst(block.x + 20, block.y, POWER_META[block.reward].color, 10, 120);
+            spawnBurst(block.x + 20, block.y, '#f5d0fe', 12, 130);
           } else {
             coinsCollected++;
             score += 100;
@@ -1791,14 +2210,16 @@
         updateHUD();
         if (hearts <= 0) {
           if (score > saveData.best) { saveData.best = score; persistSave(); }
-          gameState = 'gameover';
+          consumeGlobalLife();
           SFX.gameover();
+          if (saveData.globalLives <= 0) { showNoLivesOverlay(); return; }
+          gameState = 'gameover';
           showOverlay({
             badge: '😢',
-            title: 'خسرت المرة دي!',
-            desc: 'جرّب تاخد درع الحماية 🛡️ أو اضرب الحشرات من بعيد 🔥!',
+            title: 'خسرت الدور!',
+            desc: `باقي معاك 💖 ${saveData.globalLives}/${GLOBAL_MAX_LIVES} قلوب محاولات — جرّب تاني!`,
             btnLabel: 'أعد الدور',
-            showLegend: false,
+            showMenuChrome: true,
             showLevels: false,
             showStats: true,
             showMenuBtn: true
@@ -1888,7 +2309,7 @@
 
         // Countdown superpowers
         let anyChanged = false;
-        for (const key of ['shield', 'speed', 'triple', 'magnet']) {
+        for (const key of ['giant', 'shield', 'speed', 'triple', 'magnet']) {
           if (powers[key] > 0) {
             const prevSec = Math.ceil(powers[key]);
             powers[key] = Math.max(0, powers[key] - dt);
@@ -1923,9 +2344,20 @@
           input.attackPressed = false;
         }
 
-        // Active speed boost multipliers
+        // Giant size transition (anchored to hero feet!)
+        const isGiant = powers.giant > 0;
+        const targetW = isGiant ? 40 : 28;
+        const targetH = isGiant ? 52 : 36;
+        if (player.w !== targetW || player.h !== targetH) {
+          player.x -= (targetW - player.w) / 2;
+          player.y -= (targetH - player.h);
+          player.w = targetW;
+          player.h = targetH;
+        }
+
+        // Active speed & giant jump multipliers
         const speedMult = powers.speed > 0 ? 1.44 : 1;
-        const jumpMult = powers.speed > 0 ? 1.1 : 1;
+        const jumpMult = Math.min(1.26, (powers.speed > 0 ? 1.1 : 1) * (isGiant ? 1.2 : 1));
         const maxSpeed = BASE_MOVE_SPEED * speedMult;
 
         const dir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
@@ -2020,14 +2452,16 @@
           updateHUD();
           if (hearts <= 0) {
             if (score > saveData.best) { saveData.best = score; persistSave(); }
-            gameState = 'gameover';
+            consumeGlobalLife();
             SFX.gameover();
+            if (saveData.globalLives <= 0) { showNoLivesOverlay(); return; }
+            gameState = 'gameover';
             showOverlay({
               badge: '🕳️',
               title: 'وقعت في الحفرة!',
-              desc: 'جرّب تاني — وخد قوة السرعة ⚡ للنط الأعلى!',
+              desc: `باقي معاك 💖 ${saveData.globalLives}/${GLOBAL_MAX_LIVES} قلوب محاولات — جرّب تاني!`,
               btnLabel: 'أعد الدور',
-              showLegend: false,
+              showMenuChrome: true,
               showLevels: false,
               showStats: true,
               showMenuBtn: true
@@ -2129,7 +2563,57 @@
               }
             }
           }
+          if (!remove) {
+            const box = { x: fb.x - fb.r, y: fb.y - fb.r, w: fb.r * 2, h: fb.r * 2 };
+            for (const pl of plants) {
+              if (pl.hiddenTimer > 0 || pl.height < 10) continue;
+              const pBox = { x: pl.pipeX + 14, y: pl.pipeY - pl.height, w: pl.pipeW - 28, h: pl.height };
+              if (rectsOverlap(box, pBox)) {
+                pl.hiddenTimer = 5.0;
+                pl.height = 0;
+                score += 250;
+                SFX.squash();
+                shakeTimer = 0.1;
+                spawnBurst(pl.pipeX + pl.pipeW / 2, pl.pipeY - 18, '#f43f5e', 14, 170);
+                addPopup(pl.pipeX + pl.pipeW / 2, pl.pipeY - 26, '🌿 +250', '#fda4af');
+                updateHUD();
+                remove = true;
+                break;
+              }
+            }
+          }
           if (remove) fireballs.splice(i, 1);
+        }
+
+        // Monster Plants inside Pipes
+        for (const pl of plants) {
+          if (pl.hiddenTimer > 0) {
+            pl.hiddenTimer = Math.max(0, pl.hiddenTimer - dt);
+            pl.height = 0;
+            continue;
+          }
+          const t = ((worldTime + pl.phase) % pl.cycle) / pl.cycle;
+          if (t < 0.25) pl.height = pl.maxH * (t / 0.25);
+          else if (t < 0.55) pl.height = pl.maxH;
+          else if (t < 0.78) pl.height = pl.maxH * (1 - (t - 0.55) / 0.23);
+          else pl.height = 0;
+
+          if (pl.height > 10) {
+            const pBox = { x: pl.pipeX + 15, y: pl.pipeY - pl.height + 2, w: pl.pipeW - 30, h: pl.height - 2 };
+            if (rectsOverlap(player, pBox)) {
+              if (powers.shield > 0) {
+                pl.hiddenTimer = 5.0;
+                pl.height = 0;
+                score += 200;
+                SFX.shieldHit();
+                spawnBurst(pl.pipeX + pl.pipeW / 2, pl.pipeY - 18, '#22d3ee', 12, 165);
+                addPopup(pl.pipeX + pl.pipeW / 2, pl.pipeY - 24, '🛡️ +200', '#67e8f9');
+                updateHUD();
+              } else {
+                damagePlayer(pl.pipeX + pl.pipeW / 2);
+              }
+            }
+          }
         }
 
         // Enemies
@@ -2219,7 +2703,7 @@
             gameState = 'win';
             showOverlay({
               badge: '👑',
-              title: 'أسطورة! بطل الـ 10 أدوار!',
+              title: 'أسطورة! بطل الـ 20 دور!',
               desc: 'غلبت كل الحشرات وخلصت أصعب دور بنجاح!',
               btnLabel: 'العب من الأول',
               showMenuChrome: true,
@@ -2480,7 +2964,43 @@
         }
       }
 
+      function drawPlants() {
+        for (const pl of plants) {
+          if (pl.height <= 2 || pl.hiddenTimer > 0) continue;
+          if (pl.pipeX + pl.pipeW < cameraX - 20 || pl.pipeX > cameraX + viewW + 20) continue;
+          const cx = pl.pipeX + pl.pipeW / 2;
+          const topY = pl.pipeY - pl.height;
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(pl.pipeX - 10, pl.pipeY - 60, pl.pipeW + 20, 60);
+          ctx.clip();
+          ctx.fillStyle = '#15803d';
+          ctx.fillRect(cx - 4, topY + 14, 8, pl.height);
+          ctx.fillStyle = '#22c55e';
+          ctx.beginPath(); ctx.ellipse(cx - 9, topY + 24, 7, 4, -0.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(cx + 9, topY + 24, 7, 4, 0.5, 0, Math.PI * 2); ctx.fill();
+          const bite = Math.abs(Math.sin(worldTime * 8 + pl.phase)) * 0.45;
+          ctx.save();
+          ctx.translate(cx, topY + 11);
+          ctx.fillStyle = '#450a0a';
+          ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#e11d48';
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 13, Math.PI + bite, -bite, false); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#be123c';
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 13, bite, Math.PI - bite, false); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(-6, -6, 2.3, 0, Math.PI * 2); ctx.arc(5, -7, 2, 0, Math.PI * 2); ctx.arc(0, 7, 2.1, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(-6, -2); ctx.lineTo(-3, 2); ctx.lineTo(0, -2);
+          ctx.lineTo(3, 2); ctx.lineTo(6, -2);
+          ctx.strokeStyle = '#fef9c3'; ctx.lineWidth = 1.6; ctx.stroke();
+          ctx.restore();
+          ctx.restore();
+        }
+      }
+
       function drawPipes() {
+        drawPlants();
         for (const p of pipes) {
           if (p.x + p.w < cameraX - 20 || p.x > cameraX + viewW + 20) continue;
           ctx.fillStyle = '#16a34a';
@@ -2682,9 +3202,10 @@
           ctx.beginPath(); ctx.arc(cx, cy, 24 + Math.sin(worldTime * 12) * 2.5, 0, Math.PI * 2); ctx.stroke();
         }
 
+        const heroScale = player.h / 36;
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.scale(player.facing, 1);
+        ctx.scale(player.facing * heroScale, heroScale);
 
         // Shoes
         ctx.fillStyle = '#78350f';
@@ -2738,7 +3259,7 @@
             ctx.strokeStyle = '#67e8f9';
             ctx.lineWidth = 3;
             ctx.beginPath();
-            ctx.arc(cx, cy, 27 + Math.sin(worldTime * 10) * 1.8, 0, Math.PI * 2);
+            ctx.arc(cx, cy, (27 + Math.sin(worldTime * 10) * 1.8) * (player.h / 36), 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
             ctx.restore();
@@ -2835,7 +3356,10 @@
       }
 
       loadLevel(0, false);
+      syncGlobalLives();
       openStartMenu();
+      updateGlobalLivesUI();
+      setInterval(updateGlobalLivesUI, 1000);
       resizeCanvas();
       requestAnimationFrame(loop);
     })();

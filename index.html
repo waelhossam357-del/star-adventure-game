@@ -381,6 +381,12 @@
     }
     .lvl-btn small { font-size: 9px; color: #94a3b8; font-weight: 700; white-space: nowrap; }
     .lvl-btn .diff-tag { font-size: 9px; font-weight: 800; }
+    .lvl-stars { font-size: 10px; line-height: 1; letter-spacing: -1px; color: #facc15; }
+    .lvl-stars .empty-s { color: #475569; }
+    .overlay-stars { font-size: 28px; line-height: 1.1; letter-spacing: 3px; color: #facc15; }
+    .overlay-stars.hidden { display: none; }
+    .overlay-stars .empty-s { color: #475569; }
+    .stars-hud { font-size: 12px; letter-spacing: -1px; color: #facc15; }
     .stats-row {
       display: flex;
       align-items: center;
@@ -560,7 +566,7 @@
       <div class="hud-group">
         <span id="hudHearts" class="hearts" aria-label="قلوب الدور">❤️❤️❤️</span>
         <span id="hudGlobalLives" class="lives-pill" title="قلوب الأدوار كلها (5 قلوب - كل قلب يرجع في دقيقتين)">💖 5/5</span>
-        <span class="stat-pill">🪙 <span id="hudCoins">0</span></span>
+        <span class="stat-pill" title="عملات الدور الحالي">🪙 <span id="hudCoins">0/0</span> <span id="hudStars" class="stars-hud">☆☆☆</span></span>
         <span class="stat-pill">⭐ <span id="hudScore">0</span></span>
         <span id="hudAmmo" class="stat-pill">🔥 5/5</span>
       </div>
@@ -589,6 +595,7 @@
             <span class="menu-chip">🏆 أعلى نتيجة: <span id="metaBest">0</span></span>
             <span class="menu-chip">💖 المحاولات: <span id="metaLives">5/5</span></span>
             <span class="menu-chip">⭐ المكتمل: <span id="metaCleared">0/30</span></span>
+            <span class="menu-chip">🌟 النجوم: <span id="metaStars">0/90</span></span>
           </div>
 
           <div id="menuTabs" class="menu-tabs">
@@ -602,13 +609,14 @@
 
           <div id="panelGuide" class="tab-panel">
             <div class="guide-grid">
-              <div class="guide-card"><strong>⚡ القوات (عشوائية)</strong>🦖 عملاق (يكبّرك ونطة أعلى!) · 🛡️ حماية<br>⚡ سرعة · 🔥 ثلاثي · 🧲 مغناطيس · ❤️ قلب</div>
+              <div class="guide-card"><strong>🌟 3 نجوم لكل دور + القوات</strong>ثلث الفلوس=⭐ · ثلثين=⭐⭐ · كلها=⭐⭐⭐<br>🦖 عملاق · 🛡️ حماية · ⚡ سرعة · 🔥 ثلاثي · 🧲 · ❤️</div>
               <div class="guide-card"><strong>🐛 الوحوش والقلوب</strong>🔴⚫🐝🟣🟢 + 🌿 نبتة الوحش في المواسير<br>💖 5 قلوب (كل قلب يرجع في دقيقتين)</div>
             </div>
           </div>
 
           <div id="powerLegend" class="power-legend" style="display:none"></div>
 
+          <div id="overlayStars" class="overlay-stars hidden">☆☆☆</div>
           <div id="overlayStats" class="stats-row hidden">
             <span>⭐ <span id="statScore">0</span></span>
             <span>🪙 <span id="statCoins">0</span></span>
@@ -715,6 +723,9 @@
       const hudGlobalLives = document.getElementById('hudGlobalLives');
       const metaLives = document.getElementById('metaLives');
       const hudCoins = document.getElementById('hudCoins');
+      const hudStars = document.getElementById('hudStars');
+      const overlayStars = document.getElementById('overlayStars');
+      const metaStars = document.getElementById('metaStars');
       const hudScore = document.getElementById('hudScore');
       const hudAmmo = document.getElementById('hudAmmo');
       const attackIcon = document.getElementById('attackIcon');
@@ -764,14 +775,15 @@
       const GLOBAL_MAX_LIVES = 5;
       const LIFE_REGEN_MS = 2 * 60 * 1000; // 2 minutes per heart
       const SAVE_KEY = 'star_adventure_save_v2';
-      let saveData = { best: 0, cleared: {}, globalLives: GLOBAL_MAX_LIVES, nextLifeAt: 0 };
+      let saveData = { best: 0, cleared: {}, stars: {}, globalLives: GLOBAL_MAX_LIVES, nextLifeAt: 0 };
       try {
         const raw = localStorage.getItem(SAVE_KEY);
         if (raw) {
-          saveData = { best: 0, cleared: {}, globalLives: GLOBAL_MAX_LIVES, nextLifeAt: 0, ...JSON.parse(raw) };
+          saveData = { best: 0, cleared: {}, stars: {}, globalLives: GLOBAL_MAX_LIVES, nextLifeAt: 0, ...JSON.parse(raw) };
           if (typeof saveData.globalLives !== 'number' || isNaN(saveData.globalLives)) saveData.globalLives = GLOBAL_MAX_LIVES;
           saveData.globalLives = Math.max(0, Math.min(GLOBAL_MAX_LIVES, Math.floor(saveData.globalLives)));
           if (!saveData.cleared || typeof saveData.cleared !== 'object' || Array.isArray(saveData.cleared)) saveData.cleared = {};
+          if (!saveData.stars || typeof saveData.stars !== 'object' || Array.isArray(saveData.stars)) saveData.stars = {};
           if (typeof saveData.nextLifeAt !== 'number' || isNaN(saveData.nextLifeAt)) saveData.nextLifeAt = 0;
         }
       } catch (_) {}
@@ -1857,6 +1869,25 @@
 
       let score = 0;
       let coinsCollected = 0;
+      let stageCoins = 0;
+      let stageTotalCoins = 0;
+      let prevStageStars = 0;
+      function calcStageStars(got, total) {
+        if (total <= 0) return 0;
+        if (got >= total) return 3;
+        if (got * 3 >= total * 2) return 2;
+        if (got * 3 >= total) return 1;
+        return 0;
+      }
+      function starsText(n) { return '⭐'.repeat(Math.max(0, Math.min(3, n))) + '☆'.repeat(Math.max(0, 3 - n)); }
+      function starsHTML(n) { const c = Math.max(0, Math.min(3, n)); return '★'.repeat(c) + (c < 3 ? `<span class="empty-s">${'★'.repeat(3 - c)}</span>` : ''); }
+      function nextStarHint(got, total) {
+        const st = calcStageStars(got, total);
+        if (st >= 3) return '🎉 برافو! جمعت كل الفلوس (3 نجوم)';
+        const target = st === 0 ? Math.ceil(total / 3) : st === 1 ? Math.ceil((total * 2) / 3) : total;
+        const left = Math.max(1, target - got);
+        return `للنجمة ${st + 1}: اجمع ${left} عملة زيادة`;
+      }
       let hearts = 3;
       let cameraX = 0;
       let worldTime = 0;
@@ -1961,6 +1992,9 @@
         }
         movingPlatforms = level.movingPlatforms.map(mp => ({ ...mp, prevX: mp.x }));
         coins = level.coins.map(([x, y], i) => ({ x, y, r: 9, collected: false, phase: i * 0.45 }));
+        stageCoins = 0;
+        stageTotalCoins = level.coins.length + level.blocks.filter(b => b.type === 'q').length;
+        prevStageStars = 0;
         pickups = (level.pickups || []).map((pk, i) => ({
           x: pk.x, y: pk.y, kind: pk.kind, collected: false, emerging: false, vy: 0, vx: 0, phase: i * 1.1
         }));
@@ -2006,7 +2040,8 @@
       function updateHUD() {
         const totalSlots = Math.max(3, hearts);
         hudHearts.textContent = '❤️'.repeat(Math.max(0, hearts)) + '🤍'.repeat(Math.max(0, totalSlots - hearts));
-        hudCoins.textContent = coinsCollected;
+        hudCoins.textContent = `${stageCoins}/${stageTotalCoins}`;
+        if (hudStars) hudStars.textContent = starsText(calcStageStars(stageCoins, stageTotalCoins));
         hudScore.textContent = score;
         hudLevel.textContent = `دور ${levelIndex + 1}/${levels.length}`;
         updateGlobalLivesUI();
@@ -2026,6 +2061,15 @@
       }
 
       function onCoinEarned(x, y) {
+        stageCoins = Math.min(stageTotalCoins, stageCoins + 1);
+        const nowStars = calcStageStars(stageCoins, stageTotalCoins);
+        if (nowStars > prevStageStars) {
+          prevStageStars = nowStars;
+          const lbl = nowStars === 3 ? '⭐⭐⭐ كل الفلوس!' : nowStars === 2 ? '⭐⭐ نجمتين!' : '⭐ نجمة 1!';
+          addPopup(player.x + player.w / 2, player.y - 26, lbl, '#fde047');
+          spawnBurst(player.x + player.w / 2, player.y, '#fde047', 12, 155);
+          if (ammo > 0) SFX.reload();
+        }
         if (ammo <= 0) {
           refillCoins++;
           if (refillCoins >= COINS_TO_REFILL) {
@@ -2075,10 +2119,11 @@
           const b = document.createElement('button');
           b.type = 'button';
           const done = !!saveData.cleared[idx];
+          const st = Math.max(0, Math.min(3, Math.floor(saveData.stars[idx] || 0)));
           const unlocked = isStageUnlocked(idx);
           b.className = 'lvl-btn' + (idx === levelIndex ? ' selected' : '') + (done ? ' done' : '') + (!unlocked ? ' locked-stage' : '');
           const diffColor = idx < 5 ? '#4ade80' : idx < 11 ? '#facc15' : idx < 18 ? '#fb923c' : idx < 24 ? '#f43f5e' : '#c084fc';
-          b.innerHTML = `<span class="lvl-num">${idx + 1}</span><span>${unlocked ? (lv.icon + (done ? '⭐' : '')) : '🔒'}</span><small>${unlocked ? lv.name : 'مقفول'}</small><span class="diff-tag" style="color:${unlocked ? diffColor : '#64748b'}">${unlocked ? lv.diffLabel : 'عدّي ' + idx}</span>`;
+          b.innerHTML = `<span class="lvl-num">${idx + 1}</span><span>${unlocked ? lv.icon : '🔒'}</span>${unlocked ? `<span class="lvl-stars">${starsHTML(st)}</span>` : ''}<small>${unlocked ? lv.name : 'مقفول'}</small><span class="diff-tag" style="color:${unlocked ? diffColor : '#64748b'}">${unlocked ? lv.diffLabel : 'عدّي ' + idx}</span>`;
           if (!unlocked || saveData.globalLives <= 0) b.disabled = true;
           b.addEventListener('click', () => {
             ensureAudio();
@@ -2098,9 +2143,22 @@
         overlayTitle.textContent = opts.title;
         overlayDesc.textContent = opts.desc;
         overlayBtn.textContent = opts.btnLabel;
-        let clearedCount = 0; for (let i = 0; i < levels.length; i++) if (saveData.cleared[i]) clearedCount++;
+        let clearedCount = 0, totalStars = 0;
+        for (let i = 0; i < levels.length; i++) {
+          if (saveData.cleared[i]) clearedCount++;
+          totalStars += Math.max(0, Math.min(3, Math.floor(saveData.stars[i] || 0)));
+        }
         metaBest.textContent = saveData.best;
         metaCleared.textContent = `${clearedCount}/${levels.length}`;
+        if (metaStars) metaStars.textContent = `${totalStars}/${levels.length * 3}`;
+        if (overlayStars) {
+          if (typeof opts.earnedStars === 'number') {
+            overlayStars.innerHTML = starsHTML(opts.earnedStars);
+            overlayStars.classList.remove('hidden');
+          } else {
+            overlayStars.classList.add('hidden');
+          }
+        }
         menuMeta.style.display = opts.showMenuChrome ? 'flex' : 'none';
         menuTabs.style.display = opts.showLevels ? 'flex' : 'none';
         panelLevels.style.display = opts.showLevels ? '' : 'none';
@@ -2828,6 +2886,9 @@
         // Finish Flag
         if (player.x + player.w >= level.flagX - 8) {
           score += 500;
+          const earned = calcStageStars(stageCoins, stageTotalCoins);
+          const prevSt = Math.max(0, Math.min(3, Math.floor(saveData.stars[levelIndex] || 0)));
+          if (earned > prevSt) saveData.stars[levelIndex] = earned;
           saveData.cleared[levelIndex] = true;
           if (score > saveData.best) saveData.best = score;
           persistSave();
@@ -2836,14 +2897,16 @@
           spawnBurst(level.flagX, 170, '#38bdf8', 18, 200);
           spawnBurst(level.flagX, 155, '#f43f5e', 18, 200);
           updateHUD();
+          const coinSummary = `جمعت 🪙 ${stageCoins}/${stageTotalCoins} عملة — ${nextStarHint(stageCoins, stageTotalCoins)}`;
           if (levelIndex < levels.length - 1) {
             gameState = 'levelclear';
             const nextLv = levels[levelIndex + 1];
             showOverlay({
-              badge: '🎉',
+              badge: earned === 3 ? '🏆' : '🎉',
               title: `برافو! خلصت دور ${levelIndex + 1}: ${level.name}`,
-              desc: `🔓 اتفتح دور ${levelIndex + 2}: ${nextLv.icon} ${nextLv.name} (${nextLv.diffLabel})`,
+              desc: `${coinSummary} · 🔓 اتفتح دور ${levelIndex + 2}: ${nextLv.icon} ${nextLv.name}`,
               btnLabel: 'الدور التالي ⬅',
+              earnedStars: earned,
               showMenuChrome: false,
               showLevels: false,
               showStats: true,
@@ -2854,8 +2917,9 @@
             showOverlay({
               badge: '👑',
               title: 'أسطورة! بطل الـ 30 دور!',
-              desc: 'غلبت كل الحشرات وخلصت أصعب دور بنجاح!',
+              desc: `${coinSummary} — غلبت كل الحشرات وخلصت أصعب دور!`,
               btnLabel: 'العب من الأول',
+              earnedStars: earned,
               showMenuChrome: true,
               showLevels: true,
               showStats: true,

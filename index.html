@@ -559,7 +559,7 @@
     <div class="hud">
       <div class="hud-group">
         <span id="hudHearts" class="hearts" aria-label="قلوب الدور">❤️❤️❤️</span>
-        <span id="hudGlobalLives" class="lives-pill" title="قلوب الأدوار كلها (5 قلوب - كل قلب يرجع في 5 دقائق)">💖 5/5</span>
+        <span id="hudGlobalLives" class="lives-pill" title="قلوب الأدوار كلها (5 قلوب - كل قلب يرجع في دقيقتين)">💖 5/5</span>
         <span class="stat-pill">🪙 <span id="hudCoins">0</span></span>
         <span class="stat-pill">⭐ <span id="hudScore">0</span></span>
         <span id="hudAmmo" class="stat-pill">🔥 5/5</span>
@@ -603,7 +603,7 @@
           <div id="panelGuide" class="tab-panel">
             <div class="guide-grid">
               <div class="guide-card"><strong>⚡ القوات (عشوائية)</strong>🦖 عملاق (يكبّرك ونطة أعلى!) · 🛡️ حماية<br>⚡ سرعة · 🔥 ثلاثي · 🧲 مغناطيس · ❤️ قلب</div>
-              <div class="guide-card"><strong>🐛 الوحوش والقلوب</strong>🔴⚫🐝🟣🟢 + 🌿 نبتة الوحش في المواسير<br>💖 5 قلوب (كل قلب يرجع في 5 دقائق)</div>
+              <div class="guide-card"><strong>🐛 الوحوش والقلوب</strong>🔴⚫🐝🟣🟢 + 🌿 نبتة الوحش في المواسير<br>💖 5 قلوب (كل قلب يرجع في دقيقتين)</div>
             </div>
           </div>
 
@@ -762,7 +762,7 @@
       // Local Save (Best Score & Completed Levels)
       // ============================================================
       const GLOBAL_MAX_LIVES = 5;
-      const LIFE_REGEN_MS = 5 * 60 * 1000; // 5 minutes per heart
+      const LIFE_REGEN_MS = 2 * 60 * 1000; // 2 minutes per heart
       const SAVE_KEY = 'star_adventure_save_v2';
       let saveData = { best: 0, cleared: {}, globalLives: GLOBAL_MAX_LIVES, nextLifeAt: 0 };
       try {
@@ -771,6 +771,7 @@
           saveData = { best: 0, cleared: {}, globalLives: GLOBAL_MAX_LIVES, nextLifeAt: 0, ...JSON.parse(raw) };
           if (typeof saveData.globalLives !== 'number' || isNaN(saveData.globalLives)) saveData.globalLives = GLOBAL_MAX_LIVES;
           saveData.globalLives = Math.max(0, Math.min(GLOBAL_MAX_LIVES, Math.floor(saveData.globalLives)));
+          if (!saveData.cleared || typeof saveData.cleared !== 'object' || Array.isArray(saveData.cleared)) saveData.cleared = {};
           if (typeof saveData.nextLifeAt !== 'number' || isNaN(saveData.nextLifeAt)) saveData.nextLifeAt = 0;
         }
       } catch (_) {}
@@ -791,6 +792,10 @@
             saveData.nextLifeAt = now + LIFE_REGEN_MS;
             changed = true;
           } else {
+            if (saveData.nextLifeAt > now + LIFE_REGEN_MS) {
+              saveData.nextLifeAt = now + LIFE_REGEN_MS;
+              changed = true;
+            }
             while (saveData.globalLives < GLOBAL_MAX_LIVES && now >= saveData.nextLifeAt) {
               saveData.globalLives++;
               changed = true;
@@ -863,7 +868,7 @@
         showOverlay({
           badge: '💔',
           title: 'خلصت الـ 5 قلوب!',
-          desc: 'اللعب اتقفل مؤقتاً — كل قلب بيرجع تلقائي بعد 5 دقائق (من الأول للخامس).',
+          desc: 'اللعب اتقفل مؤقتاً — كل قلب بيرجع تلقائي بعد دقيقتين (من الأول للخامس).',
           btnLabel: `⏳ قلب جديد بعد ${formatMMSS(leftMs)}`,
           showMenuChrome: true,
           showLevels: false,
@@ -1902,6 +1907,7 @@
       initSnow();
 
       function loadLevel(idx, keepStats = false) {
+        if (!isStageUnlocked(idx)) idx = getHighestUnlocked();
         levelIndex = idx;
         level = levels[levelIndex];
         if (!keepStats) {
@@ -2037,7 +2043,12 @@
       }
 
       function isStageUnlocked(idx) {
-        return idx === 0 || !!saveData.cleared[idx - 1];
+        if (idx <= 0) return true;
+        if (idx >= levels.length) return false;
+        for (let i = 0; i < idx; i++) {
+          if (!saveData.cleared[i]) return false;
+        }
+        return true;
       }
       function getHighestUnlocked() {
         let best = 0;
@@ -2077,7 +2088,7 @@
         overlayTitle.textContent = opts.title;
         overlayDesc.textContent = opts.desc;
         overlayBtn.textContent = opts.btnLabel;
-        const clearedCount = Object.values(saveData.cleared || {}).filter(Boolean).length;
+        let clearedCount = 0; for (let i = 0; i < levels.length; i++) if (saveData.cleared[i]) clearedCount++;
         metaBest.textContent = saveData.best;
         metaCleared.textContent = `${clearedCount}/${levels.length}`;
         menuMeta.style.display = opts.showMenuChrome ? 'flex' : 'none';
@@ -2136,7 +2147,8 @@
           gameState = 'playing';
           hideOverlay();
         } else {
-          loadLevel(gameState === 'gameover' ? levelIndex : 0, false);
+          const target = gameState === 'gameover' ? (isStageUnlocked(levelIndex) ? levelIndex : getHighestUnlocked()) : 0;
+          loadLevel(target, false);
           gameState = 'playing';
           hideOverlay();
         }
@@ -2156,6 +2168,7 @@
         ensureAudio();
         syncGlobalLives();
         if (saveData.globalLives <= 0) { showNoLivesOverlay(); return; }
+        if (!isStageUnlocked(levelIndex)) levelIndex = getHighestUnlocked();
         loadLevel(levelIndex, false);
         gameState = 'playing';
         hideOverlay();

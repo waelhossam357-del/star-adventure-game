@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="مغامرة النجم" />
-  <meta name="description" content="لعبة منصات عربية زي ماريو بـ 6 أدوار وقوات خارقة — تشتغل على الموبايل وأوفلاين!" />
+  <meta name="description" content="لعبة منصات عربية زي ماريو بـ 10 أدوار بتزيد صعوبتها بالتدريج وقوات خارقة نادرة — تشتغل على الموبايل وأوفلاين!" />
   <title>مغامرة النجم ⭐</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
@@ -152,45 +152,131 @@
       touch-action: none;
     }
 
-    /* Overlay */
+    /* Game Interface / Start Screen Overlay */
     .overlay {
       position: absolute;
       inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
-      background: rgba(15, 23, 42, 0.58);
+      padding: 12px;
+      background: radial-gradient(circle at 50% 25%, rgba(14, 165, 233, 0.25), rgba(15, 23, 42, 0.68));
       backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       z-index: 10;
       overflow-y: auto;
     }
     .overlay.hidden { display: none; }
     .card {
       width: 100%;
-      max-width: 410px;
-      background: #0f172a;
-      border: 2px solid rgba(56, 189, 248, 0.45);
-      border-radius: 22px;
-      padding: 18px 16px;
+      max-width: 430px;
+      background: linear-gradient(180deg, #0f172a 0%, #172554 100%);
+      border: 2.5px solid rgba(250, 204, 21, 0.6);
+      border-radius: 24px;
+      padding: 16px 15px;
       text-align: center;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
+      animation: cardPop 0.22s ease-out;
     }
-    .card-badge { font-size: 36px; line-height: 1; }
+    @keyframes cardPop {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .card-badge {
+      font-size: 38px;
+      line-height: 1;
+      filter: drop-shadow(0 4px 10px rgba(250, 204, 21, 0.45));
+      animation: bobStar 2.1s ease-in-out infinite;
+    }
+    @keyframes bobStar {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-5px) scale(1.06); }
+    }
     .card h1 {
       margin: 0;
-      font-size: 21px;
+      font-size: 24px;
       font-weight: 900;
-      color: #f8fafc;
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 60%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 2px 12px rgba(250, 204, 21, 0.25);
     }
     .card p {
       margin: 0;
-      font-size: 13px;
-      line-height: 1.55;
+      font-size: 12.5px;
+      line-height: 1.5;
       color: #cbd5e1;
+    }
+    .menu-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .menu-chip {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fde68a;
+    }
+    .menu-tabs {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 4px;
+    }
+    .tab-btn {
+      flex: 1;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      border-radius: 9px;
+      padding: 6px 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #ffffff;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      text-align: right;
+      font-size: 11px;
+    }
+    .guide-card {
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 11px;
+      padding: 6px 8px;
+      color: #e2e8f0;
+      line-height: 1.4;
+    }
+    .guide-card strong { color: #fef08a; display: block; font-size: 11px; margin-bottom: 1px; }
+    .primary-pulse {
+      animation: btnPulse 2s ease-in-out infinite;
+    }
+    @keyframes btnPulse {
+      0%, 100% { box-shadow: 0 4px 0 #b45309, 0 0 0 0 rgba(250, 204, 21, 0.35); }
+      50% { box-shadow: 0 4px 0 #b45309, 0 0 0 7px rgba(250, 204, 21, 0); }
     }
     .power-legend {
       display: flex;
@@ -209,8 +295,8 @@
     }
     .levels-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
       margin-top: 2px;
     }
     .lvl-btn {
@@ -218,15 +304,15 @@
       border: 1.5px solid rgba(148, 163, 184, 0.35);
       background: rgba(30, 41, 59, 0.9);
       color: #f8fafc;
-      border-radius: 12px;
-      padding: 7px 4px;
+      border-radius: 11px;
+      padding: 6px 2px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 1px;
       transition: transform 0.08s ease, border-color 0.15s ease;
     }
     .lvl-btn:active { transform: scale(0.95); }
@@ -237,7 +323,8 @@
     .lvl-btn.done {
       border-color: #4ade80;
     }
-    .lvl-btn small { font-size: 10px; color: #94a3b8; font-weight: 600; }
+    .lvl-btn small { font-size: 9px; color: #94a3b8; font-weight: 700; white-space: nowrap; }
+    .lvl-btn .diff-tag { font-size: 9px; font-weight: 800; }
     .stats-row {
       display: flex;
       align-items: center;
@@ -426,17 +513,30 @@
         <div class="card">
           <div id="overlayBadge" class="card-badge">🌟</div>
           <h1 id="overlayTitle">مغامرة النجم</h1>
-          <p id="overlayDesc">اجمع العملات، خد القوات الخارقة، اضرب الحشرات ووصل للعلم!</p>
+          <p id="overlayDesc">10 أدوار بتزيد صعوبتها بالتدريج — اضرب الحشرات ووصل للعلم!</p>
 
-          <div id="powerLegend" class="power-legend">
-            <span class="legend-item">🛡️ حماية</span>
-            <span class="legend-item">⚡ سرعة</span>
-            <span class="legend-item">🔥 نار ثلاثية</span>
-            <span class="legend-item">🧲 مغناطيس</span>
-            <span class="legend-item">❤️ قلب</span>
+          <div id="menuMeta" class="menu-meta">
+            <span class="menu-chip">🏆 أعلى نتيجة: <span id="metaBest">0</span></span>
+            <span class="menu-chip">⭐ المكتمل: <span id="metaCleared">0/10</span></span>
           </div>
 
-          <div id="levelsGrid" class="levels-grid"></div>
+          <div id="menuTabs" class="menu-tabs">
+            <button type="button" class="tab-btn active" data-tab="levels">🗺️ الأدوار (10)</button>
+            <button type="button" class="tab-btn" data-tab="guide">⚡ القوات والحشرات</button>
+          </div>
+
+          <div id="panelLevels" class="tab-panel active">
+            <div id="levelsGrid" class="levels-grid"></div>
+          </div>
+
+          <div id="panelGuide" class="tab-panel">
+            <div class="guide-grid">
+              <div class="guide-card"><strong>⚡ القوات (نادرة)</strong>🛡️ حماية · ⚡ سرعة<br>🔥 نار ثلاثية · 🧲 مغناطيس · ❤️ قلب</div>
+              <div class="guide-card"><strong>🐛 الحشرات</strong>🔴 عادية · ⚫ سريعة · 🐝 نحلة<br>🟣 شوكية (اضربها!) · 🟢 قافزة!</div>
+            </div>
+          </div>
+
+          <div id="powerLegend" class="power-legend" style="display:none"></div>
 
           <div id="overlayStats" class="stats-row hidden">
             <span>⭐ <span id="statScore">0</span></span>
@@ -445,8 +545,8 @@
           </div>
 
           <div class="btn-row">
-            <button id="overlayBtn" type="button" class="primary-btn">ابدأ اللعب</button>
-            <button id="overlayMenuBtn" type="button" class="secondary-btn hidden">اختيار دور تاني</button>
+            <button id="overlayBtn" type="button" class="primary-btn primary-pulse">▶ ابدأ اللعب</button>
+            <button id="overlayMenuBtn" type="button" class="secondary-btn hidden">🗺️ قائمة الأدوار</button>
             <button id="btnInstallOverlay" type="button" class="install-btn hidden">📲 ثبّت اللعبة على الموبايل</button>
             <div id="iosHint" class="ios-hint hidden">
               للتثبيت على آيفون: اضغط زر المشاركة <strong>⬆️</strong> في Safari ثم اختار <strong>«إضافة إلى الشاشة الرئيسية»</strong>.
@@ -544,7 +644,23 @@
       const overlayDesc = document.getElementById('overlayDesc');
       const powerLegend = document.getElementById('powerLegend');
       const levelsGrid = document.getElementById('levelsGrid');
+      const menuMeta = document.getElementById('menuMeta');
+      const metaBest = document.getElementById('metaBest');
+      const metaCleared = document.getElementById('metaCleared');
+      const menuTabs = document.getElementById('menuTabs');
+      const panelLevels = document.getElementById('panelLevels');
+      const panelGuide = document.getElementById('panelGuide');
       const overlayStats = document.getElementById('overlayStats');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const t = btn.dataset.tab;
+          panelLevels.classList.toggle('active', t === 'levels');
+          panelGuide.classList.toggle('active', t === 'guide');
+        });
+      });
       const statScore = document.getElementById('statScore');
       const statCoins = document.getElementById('statCoins');
       const statBest = document.getElementById('statBest');
@@ -642,10 +758,10 @@
       // Power-Up Meta
       // ============================================================
       const POWER_META = {
-        shield: { icon: '🛡️', label: 'حماية', color: '#06b6d4', bg: '#0891b2', dur: 10 },
-        speed:  { icon: '⚡', label: 'سرعة',  color: '#facc15', bg: '#ca8a04', dur: 9 },
-        triple: { icon: '🔥', label: 'ثلاثي', color: '#f97316', bg: '#ea580c', dur: 11 },
-        magnet: { icon: '🧲', label: 'مغناطيس', color: '#ec4899', bg: '#db2777', dur: 12 },
+        shield: { icon: '🛡️', label: 'حماية', color: '#06b6d4', bg: '#0891b2', dur: 7 },
+        speed:  { icon: '⚡', label: 'سرعة',  color: '#facc15', bg: '#ca8a04', dur: 6 },
+        triple: { icon: '🔥', label: 'ثلاثي', color: '#f97316', bg: '#ea580c', dur: 7 },
+        magnet: { icon: '🧲', label: 'مغناطيس', color: '#ec4899', bg: '#db2777', dur: 8 },
         heart:  { icon: '❤️', label: 'قلب',   color: '#f43f5e', bg: '#e11d48', dur: 0 }
       };
 
@@ -679,9 +795,11 @@
       function createLevels() {
         return [
           {
-            name: 'الحديقة الخضراء',
+            name: 'الحديقة',
             icon: '🌳',
             theme: 'day',
+            diff: 1.0,
+            diffLabel: 'سهل',
             length: 2420,
             ground: [[0, 760], [840, 1460], [1550, 2420]],
             blocks: [
@@ -689,7 +807,7 @@
               { x: 290, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 330, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 520, y: 204, w: 120, h: 28, type: 'brick' },
-              { x: 560, y: 120, w: 40, h: 36, type: 'power', reward: 'shield' },
+              { x: 560, y: 120, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 960, y: 196, w: 40, h: 36, type: 'brick' },
               { x: 1000, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 1040, y: 196, w: 40, h: 36, type: 'brick' },
@@ -722,9 +840,11 @@
             flagX: 2260
           },
           {
-            name: 'التلال المشمسة',
+            name: 'التلال',
             icon: '☀️',
             theme: 'hills',
+            diff: 1.08,
+            diffLabel: 'سهل+',
             length: 2620,
             ground: [[0, 620], [720, 1200], [1380, 1920], [2030, 2620]],
             blocks: [
@@ -732,7 +852,7 @@
               { x: 270, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 450, y: 196, w: 120, h: 28, type: 'brick' },
               { x: 840, y: 190, w: 120, h: 28, type: 'brick' },
-              { x: 880, y: 106, w: 40, h: 36, type: 'power', reward: 'triple' },
+              { x: 880, y: 106, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 1030, y: 162, w: 80, h: 28, type: 'brick' },
               { x: 1490, y: 184, w: 40, h: 36, type: 'brick' },
               { x: 1530, y: 184, w: 40, h: 36, type: 'q', reward: 'coin' },
@@ -749,11 +869,9 @@
               { x: 2060, y: 220, w: 56, h: 60 }
             ],
             movingPlatforms: [
-              { x: 1225, y: 222, w: 96, h: 18, minX: 1208, maxX: 1320, vx: 72 }
+              { x: 1225, y: 222, w: 96, h: 18, minX: 1208, maxX: 1320, vx: 76 }
             ],
-            pickups: [
-              { x: 1770, y: 112, kind: 'heart' }
-            ],
+            pickups: [],
             coins: [
               [350, 240], [470, 165], [510, 165], [550, 165],
               [860, 158], [900, 158], [940, 158], [1050, 128], [1090, 128],
@@ -773,9 +891,11 @@
             flagX: 2470
           },
           {
-            name: 'الغابة المضيئة',
+            name: 'الغابة',
             icon: '🌲',
             theme: 'forest',
+            diff: 1.15,
+            diffLabel: 'متوسط',
             length: 2740,
             ground: [[0, 640], [760, 1220], [1390, 1940], [2100, 2740]],
             blocks: [
@@ -784,7 +904,7 @@
               { x: 300, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 460, y: 164, w: 120, h: 28, type: 'brick' },
               { x: 880, y: 192, w: 120, h: 28, type: 'brick' },
-              { x: 920, y: 108, w: 40, h: 36, type: 'power', reward: 'speed' },
+              { x: 920, y: 108, w: 40, h: 36, type: 'power', reward: 'shield' },
               { x: 1060, y: 142, w: 120, h: 28, type: 'brick' },
               { x: 1520, y: 192, w: 160, h: 28, type: 'brick' },
               { x: 1580, y: 108, w: 40, h: 36, type: 'q', reward: 'coin' },
@@ -800,13 +920,11 @@
               { x: 2130, y: 216, w: 56, h: 64 }
             ],
             movingPlatforms: [
-              { x: 655, y: 218, w: 86, h: 18, minX: 640, maxX: 720, vx: 66 },
-              { x: 1245, y: 210, w: 96, h: 18, minX: 1230, maxX: 1335, vx: 78 },
-              { x: 1965, y: 208, w: 92, h: 18, minX: 1950, maxX: 2045, vx: 74 }
+              { x: 655, y: 218, w: 86, h: 18, minX: 640, maxX: 720, vx: 72 },
+              { x: 1245, y: 210, w: 96, h: 18, minX: 1230, maxX: 1335, vx: 84 },
+              { x: 1965, y: 208, w: 92, h: 18, minX: 1950, maxX: 2045, vx: 80 }
             ],
-            pickups: [
-              { x: 2010, y: 170, kind: 'magnet' }
-            ],
+            pickups: [],
             coins: [
               [390, 235], [430, 210], [480, 130], [520, 130], [560, 130],
               [900, 158], [940, 158], [980, 158], [1080, 108], [1160, 108],
@@ -827,9 +945,11 @@
             flagX: 2570
           },
           {
-            name: 'جسر الصحراء',
+            name: 'الصحراء',
             icon: '🏜️',
             theme: 'desert',
+            diff: 1.22,
+            diffLabel: 'متوسط+',
             length: 2820,
             ground: [[0, 580], [700, 1140], [1300, 1740], [1920, 2240], [2380, 2820]],
             blocks: [
@@ -837,11 +957,11 @@
               { x: 250, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 410, y: 182, w: 120, h: 28, type: 'brick' },
               { x: 820, y: 186, w: 160, h: 28, type: 'brick' },
-              { x: 880, y: 104, w: 40, h: 36, type: 'power', reward: 'shield' },
+              { x: 880, y: 104, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 1410, y: 180, w: 120, h: 28, type: 'brick' },
               { x: 1570, y: 140, w: 120, h: 28, type: 'brick' },
               { x: 1990, y: 196, w: 160, h: 28, type: 'brick' },
-              { x: 2050, y: 112, w: 40, h: 36, type: 'power', reward: 'heart' },
+              { x: 2050, y: 112, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 2480, y: 244, w: 40, h: 36, type: 'stone' },
               { x: 2520, y: 208, w: 40, h: 72, type: 'stone' },
               { x: 2560, y: 172, w: 40, h: 108, type: 'stone' }
@@ -852,10 +972,10 @@
               { x: 1660, y: 216, w: 56, h: 64 }
             ],
             movingPlatforms: [
-              { x: 595, y: 222, w: 84, h: 18, minX: 580, maxX: 660, vx: 82 },
-              { x: 1170, y: 208, w: 94, h: 18, minX: 1155, maxX: 1250, vx: 88 },
-              { x: 1785, y: 202, w: 94, h: 18, minX: 1765, maxX: 1865, vx: 90 },
-              { x: 2265, y: 216, w: 88, h: 18, minX: 2250, maxX: 2335, vx: 80 }
+              { x: 595, y: 222, w: 84, h: 18, minX: 580, maxX: 660, vx: 86 },
+              { x: 1170, y: 208, w: 94, h: 18, minX: 1155, maxX: 1250, vx: 94 },
+              { x: 1785, y: 202, w: 94, h: 18, minX: 1765, maxX: 1865, vx: 96 },
+              { x: 2265, y: 216, w: 88, h: 18, minX: 2250, maxX: 2335, vx: 86 }
             ],
             pickups: [],
             coins: [
@@ -868,10 +988,10 @@
             enemies: [
               { type: 'spiky', x: 350, minX: 190, maxX: 485, y: GROUND_Y },
               { type: 'bee', x: 640, minX: 560, maxX: 740, y: 156 },
-              { type: 'fast', x: 860, minX: 720, maxX: 1030, y: GROUND_Y },
+              { type: 'hopper', x: 860, minX: 720, maxX: 1030, y: GROUND_Y },
               { type: 'spiky', x: 960, minX: 720, maxX: 1030, y: GROUND_Y },
               { type: 'beetle', x: 1420, minX: 1320, maxX: 1630, y: GROUND_Y },
-              { type: 'spiky', x: 1540, minX: 1320, maxX: 1630, y: GROUND_Y },
+              { type: 'hopper', x: 1540, minX: 1320, maxX: 1630, y: GROUND_Y },
               { type: 'bee', x: 1780, minX: 1680, maxX: 1900, y: 140 },
               { type: 'fast', x: 2040, minX: 1950, maxX: 2200, y: GROUND_Y },
               { type: 'bee', x: 2290, minX: 2200, maxX: 2390, y: 150 }
@@ -879,9 +999,11 @@
             flagX: 2680
           },
           {
-            name: 'جبال الثلج',
+            name: 'الثلج',
             icon: '❄️',
             theme: 'snow',
+            diff: 1.28,
+            diffLabel: 'تحدي',
             length: 2880,
             ground: [[0, 600], [720, 1180], [1340, 1800], [1980, 2880]],
             blocks: [
@@ -891,7 +1013,7 @@
               { x: 460, y: 184, w: 120, h: 28, type: 'brick' },
               { x: 840, y: 172, w: 120, h: 28, type: 'brick' },
               { x: 1000, y: 132, w: 120, h: 28, type: 'brick' },
-              { x: 1040, y: 58, w: 40, h: 36, type: 'power', reward: 'triple' },
+              { x: 1040, y: 58, w: 40, h: 36, type: 'power', reward: 'speed' },
               { x: 1460, y: 190, w: 160, h: 28, type: 'brick' },
               { x: 1520, y: 104, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 2090, y: 180, w: 120, h: 28, type: 'brick' },
@@ -907,13 +1029,11 @@
               { x: 2010, y: 218, w: 56, h: 62 }
             ],
             movingPlatforms: [
-              { x: 615, y: 214, w: 86, h: 18, minX: 600, maxX: 685, vx: 86 },
-              { x: 1210, y: 206, w: 96, h: 18, minX: 1190, maxX: 1295, vx: 94 },
-              { x: 1840, y: 198, w: 100, h: 18, minX: 1820, maxX: 1925, vx: 98 }
+              { x: 615, y: 214, w: 84, h: 18, minX: 600, maxX: 685, vx: 94 },
+              { x: 1210, y: 206, w: 92, h: 18, minX: 1190, maxX: 1295, vx: 102 },
+              { x: 1840, y: 198, w: 96, h: 18, minX: 1820, maxX: 1925, vx: 106 }
             ],
-            pickups: [
-              { x: 2320, y: 102, kind: 'speed' }
-            ],
+            pickups: [],
             coins: [
               [380, 236], [480, 150], [520, 150], [560, 150],
               [860, 140], [940, 140], [1020, 98], [1060, 98], [1100, 98],
@@ -925,74 +1045,302 @@
               { type: 'fast', x: 390, minX: 200, maxX: 495, y: GROUND_Y },
               { type: 'bee', x: 660, minX: 580, maxX: 760, y: 150 },
               { type: 'spiky', x: 860, minX: 740, maxX: 1140, y: GROUND_Y },
-              { type: 'fast', x: 1010, minX: 740, maxX: 1140, y: GROUND_Y },
+              { type: 'hopper', x: 1010, minX: 740, maxX: 1140, y: GROUND_Y },
               { type: 'bee', x: 1270, minX: 1160, maxX: 1350, y: 140 },
               { type: 'spiky', x: 1460, minX: 1360, maxX: 1665, y: GROUND_Y },
               { type: 'fast', x: 1580, minX: 1360, maxX: 1665, y: GROUND_Y },
               { type: 'spiky', x: 2140, minX: 2085, maxX: 2440, y: GROUND_Y },
-              { type: 'fast', x: 2300, minX: 2085, maxX: 2440, y: GROUND_Y },
+              { type: 'hopper', x: 2300, minX: 2085, maxX: 2440, y: GROUND_Y },
               { type: 'bee', x: 2320, minX: 2180, maxX: 2430, y: 144 }
             ],
             flagX: 2740
           },
           {
-            name: 'طريق النجوم',
-            icon: '🌟',
+            name: 'البركان',
+            icon: '🌋',
+            theme: 'lava',
+            diff: 1.35,
+            diffLabel: 'صعب',
+            length: 2940,
+            ground: [[0, 560], [680, 1100], [1260, 1700], [1860, 2240], [2390, 2940]],
+            blocks: [
+              { x: 220, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
+              { x: 380, y: 176, w: 120, h: 28, type: 'brick' },
+              { x: 780, y: 186, w: 120, h: 28, type: 'brick' },
+              { x: 960, y: 140, w: 100, h: 28, type: 'brick' },
+              { x: 1380, y: 184, w: 160, h: 28, type: 'brick' },
+              { x: 1440, y: 98, w: 40, h: 36, type: 'q', reward: 'coin' },
+              { x: 1940, y: 174, w: 120, h: 28, type: 'brick' },
+              { x: 2110, y: 138, w: 100, h: 28, type: 'brick' },
+              { x: 2560, y: 244, w: 40, h: 36, type: 'stone' },
+              { x: 2600, y: 208, w: 40, h: 72, type: 'stone' },
+              { x: 2640, y: 172, w: 40, h: 108, type: 'stone' }
+            ],
+            pipes: [
+              { x: 485, y: 210, w: 56, h: 70 },
+              { x: 1590, y: 212, w: 56, h: 68 },
+              { x: 2410, y: 218, w: 56, h: 62 }
+            ],
+            movingPlatforms: [
+              { x: 580, y: 216, w: 80, h: 18, minX: 565, maxX: 645, vx: 98 },
+              { x: 1125, y: 206, w: 86, h: 18, minX: 1110, maxX: 1205, vx: 108 },
+              { x: 1730, y: 200, w: 84, h: 18, minX: 1715, maxX: 1810, vx: 112 },
+              { x: 2265, y: 212, w: 82, h: 18, minX: 2250, maxX: 2345, vx: 105 }
+            ],
+            pickups: [],
+            coins: [
+              [340, 236], [400, 144], [460, 144], [800, 154], [860, 154], [980, 108],
+              [1160, 170], [1400, 152], [1460, 152], [1510, 152], [1760, 165],
+              [1960, 142], [2020, 142], [2130, 106], [2300, 176], [2620, 140], [2660, 140]
+            ],
+            enemies: [
+              { type: 'spiky', x: 320, minX: 180, maxX: 460, y: GROUND_Y },
+              { type: 'hopper', x: 410, minX: 180, maxX: 460, y: GROUND_Y },
+              { type: 'bee', x: 615, minX: 540, maxX: 720, y: 150 },
+              { type: 'fast', x: 800, minX: 700, maxX: 1060, y: GROUND_Y },
+              { type: 'spiky', x: 960, minX: 700, maxX: 1060, y: GROUND_Y },
+              { type: 'bee', x: 1180, minX: 1080, maxX: 1290, y: 145 },
+              { type: 'hopper', x: 1380, minX: 1280, maxX: 1565, y: GROUND_Y },
+              { type: 'fast', x: 1490, minX: 1280, maxX: 1565, y: GROUND_Y },
+              { type: 'bee', x: 1790, minX: 1680, maxX: 1890, y: 142 },
+              { type: 'spiky', x: 1960, minX: 1885, maxX: 2210, y: GROUND_Y },
+              { type: 'hopper', x: 2100, minX: 1885, maxX: 2210, y: GROUND_Y }
+            ],
+            flagX: 2790
+          },
+          {
+            name: 'ليل الغابة',
+            icon: '🌙',
+            theme: 'nightforest',
+            diff: 1.41,
+            diffLabel: 'صعب+',
+            length: 3020,
+            ground: [[0, 560], [690, 1120], [1280, 1740], [1900, 2320], [2470, 3020]],
+            blocks: [
+              { x: 240, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
+              { x: 390, y: 160, w: 120, h: 28, type: 'brick' },
+              { x: 800, y: 186, w: 120, h: 28, type: 'brick' },
+              { x: 960, y: 140, w: 120, h: 28, type: 'brick' },
+              { x: 1000, y: 58, w: 40, h: 36, type: 'power', reward: 'triple' },
+              { x: 1400, y: 184, w: 160, h: 28, type: 'brick' },
+              { x: 1600, y: 144, w: 100, h: 28, type: 'brick' },
+              { x: 2020, y: 182, w: 140, h: 28, type: 'brick' },
+              { x: 2630, y: 244, w: 40, h: 36, type: 'stone' },
+              { x: 2670, y: 208, w: 40, h: 72, type: 'stone' },
+              { x: 2710, y: 172, w: 40, h: 108, type: 'stone' }
+            ],
+            pipes: [
+              { x: 485, y: 214, w: 56, h: 66 },
+              { x: 1300, y: 216, w: 56, h: 64 },
+              { x: 2210, y: 210, w: 56, h: 70 }
+            ],
+            movingPlatforms: [
+              { x: 585, y: 210, w: 80, h: 18, minX: 570, maxX: 655, vx: 104 },
+              { x: 1145, y: 200, w: 86, h: 18, minX: 1130, maxX: 1230, vx: 112 },
+              { x: 1765, y: 196, w: 86, h: 18, minX: 1750, maxX: 1845, vx: 118 },
+              { x: 2345, y: 204, w: 82, h: 18, minX: 2330, maxX: 2425, vx: 114 }
+            ],
+            pickups: [],
+            coins: [
+              [340, 236], [410, 128], [470, 128], [820, 154], [880, 154],
+              [980, 108], [1040, 108], [1180, 165], [1420, 152], [1480, 152],
+              [1540, 152], [1800, 162], [2040, 150], [2100, 150], [2380, 170],
+              [2690, 140], [2730, 140]
+            ],
+            enemies: [
+              { type: 'fast', x: 300, minX: 170, maxX: 460, y: GROUND_Y },
+              { type: 'spiky', x: 420, minX: 170, maxX: 460, y: GROUND_Y },
+              { type: 'bee', x: 630, minX: 550, maxX: 730, y: 146 },
+              { type: 'hopper', x: 780, minX: 710, maxX: 1085, y: GROUND_Y },
+              { type: 'fast', x: 930, minX: 710, maxX: 1085, y: GROUND_Y },
+              { type: 'bee', x: 1200, minX: 1100, maxX: 1320, y: 138 },
+              { type: 'spiky', x: 1430, minX: 1380, maxX: 1700, y: GROUND_Y },
+              { type: 'hopper', x: 1580, minX: 1380, maxX: 1700, y: GROUND_Y },
+              { type: 'bee', x: 1810, minX: 1700, maxX: 1920, y: 140 },
+              { type: 'fast', x: 2010, minX: 1920, maxX: 2180, y: GROUND_Y },
+              { type: 'spiky', x: 2110, minX: 1920, maxX: 2180, y: GROUND_Y },
+              { type: 'hopper', x: 2540, minX: 2490, maxX: 2600, y: GROUND_Y }
+            ],
+            flagX: 2870
+          },
+          {
+            name: 'العاصفة',
+            icon: '⛈️',
+            theme: 'storm',
+            diff: 1.47,
+            diffLabel: 'صعب جداً',
+            length: 3080,
+            ground: [[0, 560], [690, 1100], [1260, 1680], [1850, 2280], [2440, 3080]],
+            blocks: [
+              { x: 230, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
+              { x: 370, y: 176, w: 120, h: 28, type: 'brick' },
+              { x: 780, y: 182, w: 120, h: 28, type: 'brick' },
+              { x: 940, y: 132, w: 120, h: 28, type: 'brick' },
+              { x: 980, y: 58, w: 40, h: 36, type: 'q', reward: 'coin' },
+              { x: 1380, y: 180, w: 140, h: 28, type: 'brick' },
+              { x: 1970, y: 176, w: 140, h: 28, type: 'brick' },
+              { x: 2020, y: 92, w: 40, h: 36, type: 'q', reward: 'coin' },
+              { x: 2660, y: 244, w: 40, h: 36, type: 'stone' },
+              { x: 2700, y: 208, w: 40, h: 72, type: 'stone' },
+              { x: 2740, y: 172, w: 40, h: 108, type: 'stone' },
+              { x: 2780, y: 136, w: 40, h: 144, type: 'stone' }
+            ],
+            pipes: [
+              { x: 485, y: 208, w: 56, h: 72 },
+              { x: 1580, y: 208, w: 56, h: 72 },
+              { x: 2470, y: 214, w: 56, h: 66 }
+            ],
+            movingPlatforms: [
+              { x: 580, y: 212, w: 78, h: 18, minX: 565, maxX: 650, vx: 112 },
+              { x: 1125, y: 202, w: 82, h: 18, minX: 1110, maxX: 1205, vx: 120 },
+              { x: 1710, y: 198, w: 82, h: 18, minX: 1695, maxX: 1790, vx: 124 },
+              { x: 2310, y: 206, w: 82, h: 18, minX: 2295, maxX: 2385, vx: 118 }
+            ],
+            pickups: [],
+            coins: [
+              [310, 236], [390, 144], [450, 144], [800, 150], [860, 150],
+              [960, 100], [1020, 100], [1160, 168], [1400, 148], [1470, 148],
+              [1745, 164], [1990, 144], [2060, 144], [2340, 172], [2720, 140], [2760, 140]
+            ],
+            enemies: [
+              { type: 'fast', x: 280, minX: 170, maxX: 460, y: GROUND_Y },
+              { type: 'hopper', x: 400, minX: 170, maxX: 460, y: GROUND_Y },
+              { type: 'bee', x: 620, minX: 540, maxX: 730, y: 142 },
+              { type: 'spiky', x: 790, minX: 710, maxX: 1065, y: GROUND_Y },
+              { type: 'fast', x: 960, minX: 710, maxX: 1065, y: GROUND_Y },
+              { type: 'bee', x: 1180, minX: 1080, maxX: 1300, y: 136 },
+              { type: 'hopper', x: 1350, minX: 1280, maxX: 1550, y: GROUND_Y },
+              { type: 'spiky', x: 1480, minX: 1280, maxX: 1550, y: GROUND_Y },
+              { type: 'bee', x: 1760, minX: 1650, maxX: 1870, y: 140 },
+              { type: 'fast', x: 1960, minX: 1880, maxX: 2245, y: GROUND_Y },
+              { type: 'spiky', x: 2090, minX: 1880, maxX: 2245, y: GROUND_Y },
+              { type: 'hopper', x: 2190, minX: 1880, maxX: 2245, y: GROUND_Y },
+              { type: 'bee', x: 2360, minX: 2250, maxX: 2460, y: 142 }
+            ],
+            flagX: 2930
+          },
+          {
+            name: 'الحمم',
+            icon: '🔥',
+            theme: 'lava',
+            diff: 1.54,
+            diffLabel: 'محترفين',
+            length: 3180,
+            ground: [[0, 540], [670, 1080], [1240, 1650], [1820, 2240], [2400, 3180]],
+            blocks: [
+              { x: 220, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
+              { x: 370, y: 172, w: 110, h: 28, type: 'brick' },
+              { x: 760, y: 180, w: 110, h: 28, type: 'brick' },
+              { x: 920, y: 132, w: 110, h: 28, type: 'brick' },
+              { x: 1340, y: 180, w: 140, h: 28, type: 'brick' },
+              { x: 1390, y: 94, w: 40, h: 36, type: 'q', reward: 'coin' },
+              { x: 1920, y: 172, w: 130, h: 28, type: 'brick' },
+              { x: 2090, y: 132, w: 110, h: 28, type: 'brick' },
+              { x: 2520, y: 178, w: 130, h: 28, type: 'brick' },
+              { x: 2740, y: 244, w: 40, h: 36, type: 'stone' },
+              { x: 2780, y: 208, w: 40, h: 72, type: 'stone' },
+              { x: 2820, y: 172, w: 40, h: 108, type: 'stone' },
+              { x: 2860, y: 136, w: 40, h: 144, type: 'stone' }
+            ],
+            pipes: [
+              { x: 470, y: 208, w: 56, h: 72 },
+              { x: 1550, y: 206, w: 56, h: 74 },
+              { x: 2420, y: 212, w: 56, h: 68 }
+            ],
+            movingPlatforms: [
+              { x: 565, y: 210, w: 76, h: 18, minX: 550, maxX: 635, vx: 118 },
+              { x: 1105, y: 198, w: 80, h: 18, minX: 1090, maxX: 1185, vx: 126 },
+              { x: 1685, y: 194, w: 80, h: 18, minX: 1668, maxX: 1765, vx: 130 },
+              { x: 2270, y: 202, w: 80, h: 18, minX: 2255, maxX: 2350, vx: 124 }
+            ],
+            pickups: [{ x: 2145, y: 94, kind: 'heart' }],
+            coins: [
+              [310, 236], [390, 140], [450, 140], [780, 148], [840, 148],
+              [940, 100], [1000, 100], [1140, 162], [1360, 148], [1440, 148],
+              [1720, 160], [1940, 140], [2010, 140], [2310, 168], [2540, 146],
+              [2610, 146], [2800, 104], [2840, 104]
+            ],
+            enemies: [
+              { type: 'spiky', x: 270, minX: 165, maxX: 445, y: GROUND_Y },
+              { type: 'hopper', x: 380, minX: 165, maxX: 445, y: GROUND_Y },
+              { type: 'bee', x: 600, minX: 520, maxX: 710, y: 140 },
+              { type: 'fast', x: 760, minX: 690, maxX: 1045, y: GROUND_Y },
+              { type: 'hopper', x: 900, minX: 690, maxX: 1045, y: GROUND_Y },
+              { type: 'spiky', x: 1000, minX: 690, maxX: 1045, y: GROUND_Y },
+              { type: 'bee', x: 1150, minX: 1060, maxX: 1280, y: 134 },
+              { type: 'fast', x: 1340, minX: 1265, maxX: 1525, y: GROUND_Y },
+              { type: 'spiky', x: 1460, minX: 1265, maxX: 1525, y: GROUND_Y },
+              { type: 'bee', x: 1730, minX: 1620, maxX: 1850, y: 136 },
+              { type: 'hopper', x: 1930, minX: 1850, maxX: 2210, y: GROUND_Y },
+              { type: 'spiky', x: 2070, minX: 1850, maxX: 2210, y: GROUND_Y },
+              { type: 'fast', x: 2540, minX: 2495, maxX: 2710, y: GROUND_Y },
+              { type: 'hopper', x: 2660, minX: 2495, maxX: 2710, y: GROUND_Y }
+            ],
+            flagX: 3020
+          },
+          {
+            name: 'النجوم',
+            icon: '👑',
             theme: 'starry',
-            length: 2980,
-            ground: [[0, 580], [700, 1140], [1300, 1740], [1900, 2980]],
+            diff: 1.62,
+            diffLabel: 'خارق!',
+            length: 3320,
+            ground: [[0, 560], [690, 1110], [1270, 1700], [1860, 2320], [2480, 3320]],
             blocks: [
               { x: 210, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
               { x: 250, y: 196, w: 40, h: 36, type: 'brick' },
               { x: 290, y: 196, w: 40, h: 36, type: 'q', reward: 'coin' },
-              { x: 430, y: 174, w: 100, h: 28, type: 'brick' },
-              { x: 800, y: 190, w: 120, h: 28, type: 'brick' },
-              { x: 840, y: 106, w: 40, h: 36, type: 'q', reward: 'coin' },
-              { x: 960, y: 142, w: 120, h: 28, type: 'brick' },
-              { x: 1400, y: 190, w: 160, h: 28, type: 'brick' },
-              { x: 1460, y: 104, w: 40, h: 36, type: 'power', reward: 'shield' },
-              { x: 2020, y: 184, w: 140, h: 28, type: 'brick' },
-              { x: 2220, y: 144, w: 140, h: 28, type: 'brick' },
-              { x: 2270, y: 66, w: 40, h: 36, type: 'power', reward: 'triple' },
-              { x: 2540, y: 244, w: 40, h: 36, type: 'stone' },
-              { x: 2580, y: 208, w: 40, h: 72, type: 'stone' },
-              { x: 2620, y: 172, w: 40, h: 108, type: 'stone' },
-              { x: 2660, y: 136, w: 40, h: 144, type: 'stone' }
+              { x: 400, y: 170, w: 100, h: 28, type: 'brick' },
+              { x: 780, y: 184, w: 120, h: 28, type: 'brick' },
+              { x: 940, y: 136, w: 120, h: 28, type: 'brick' },
+              { x: 1370, y: 184, w: 150, h: 28, type: 'brick' },
+              { x: 1425, y: 96, w: 40, h: 36, type: 'power', reward: 'shield' },
+              { x: 1960, y: 176, w: 140, h: 28, type: 'brick' },
+              { x: 2140, y: 134, w: 120, h: 28, type: 'brick' },
+              { x: 2180, y: 58, w: 40, h: 36, type: 'q', reward: 'coin' },
+              { x: 2620, y: 176, w: 160, h: 28, type: 'brick' },
+              { x: 2880, y: 244, w: 40, h: 36, type: 'stone' },
+              { x: 2920, y: 208, w: 40, h: 72, type: 'stone' },
+              { x: 2960, y: 172, w: 40, h: 108, type: 'stone' },
+              { x: 3000, y: 136, w: 40, h: 144, type: 'stone' }
             ],
             pipes: [
-              { x: 500, y: 214, w: 56, h: 66 },
-              { x: 1620, y: 210, w: 56, h: 70 },
-              { x: 1920, y: 220, w: 56, h: 60 }
+              { x: 485, y: 210, w: 56, h: 70 },
+              { x: 1590, y: 206, w: 56, h: 74 },
+              { x: 2510, y: 212, w: 56, h: 68 }
             ],
             movingPlatforms: [
-              { x: 595, y: 220, w: 86, h: 18, minX: 580, maxX: 665, vx: 88 },
-              { x: 1170, y: 208, w: 98, h: 18, minX: 1150, maxX: 1255, vx: 98 },
-              { x: 1770, y: 204, w: 100, h: 18, minX: 1750, maxX: 1855, vx: 102 }
+              { x: 580, y: 208, w: 76, h: 18, minX: 565, maxX: 650, vx: 124 },
+              { x: 1135, y: 198, w: 80, h: 18, minX: 1118, maxX: 1212, vx: 132 },
+              { x: 1730, y: 194, w: 80, h: 18, minX: 1712, maxX: 1810, vx: 136 },
+              { x: 2350, y: 200, w: 80, h: 18, minX: 2332, maxX: 2428, vx: 132 }
             ],
             pickups: [],
             coins: [
-              [370, 236], [450, 142], [490, 142],
-              [820, 158], [860, 158], [900, 158], [980, 110], [1060, 110],
-              [1200, 174], [1245, 174], [1420, 158], [1470, 158], [1520, 158],
-              [1800, 168], [1845, 168], [2040, 152], [2080, 152], [2120, 152],
-              [2240, 110], [2290, 110], [2340, 110],
-              [2620, 102], [2660, 102], [2700, 102]
+              [350, 236], [420, 138], [470, 138], [800, 152], [860, 152], [960, 104],
+              [1030, 104], [1170, 162], [1390, 152], [1460, 152], [1765, 160],
+              [1980, 144], [2060, 144], [2160, 102], [2385, 164], [2640, 144],
+              [2700, 144], [2760, 144], [2940, 104], [2980, 104]
             ],
             enemies: [
-              { type: 'spiky', x: 350, minX: 180, maxX: 475, y: GROUND_Y },
-              { type: 'bee', x: 640, minX: 560, maxX: 740, y: 148 },
-              { type: 'fast', x: 850, minX: 720, maxX: 1110, y: GROUND_Y },
-              { type: 'spiky', x: 990, minX: 720, maxX: 1110, y: GROUND_Y },
-              { type: 'bee', x: 1250, minX: 1140, maxX: 1340, y: 144 },
-              { type: 'fast', x: 1420, minX: 1320, maxX: 1595, y: GROUND_Y },
-              { type: 'spiky', x: 1520, minX: 1320, maxX: 1595, y: GROUND_Y },
-              { type: 'bee', x: 1790, minX: 1690, maxX: 1900, y: 142 },
-              { type: 'spiky', x: 2060, minX: 1995, maxX: 2510, y: GROUND_Y },
-              { type: 'fast', x: 2220, minX: 1995, maxX: 2510, y: GROUND_Y },
-              { type: 'fast', x: 2380, minX: 1995, maxX: 2510, y: GROUND_Y },
-              { type: 'bee', x: 2350, minX: 2200, maxX: 2490, y: 140 }
+              { type: 'spiky', x: 280, minX: 170, maxX: 460, y: GROUND_Y },
+              { type: 'hopper', x: 390, minX: 170, maxX: 460, y: GROUND_Y },
+              { type: 'bee', x: 615, minX: 540, maxX: 730, y: 138 },
+              { type: 'fast', x: 780, minX: 710, maxX: 1075, y: GROUND_Y },
+              { type: 'spiky', x: 920, minX: 710, maxX: 1075, y: GROUND_Y },
+              { type: 'hopper', x: 1020, minX: 710, maxX: 1075, y: GROUND_Y },
+              { type: 'bee', x: 1185, minX: 1090, maxX: 1310, y: 134 },
+              { type: 'fast', x: 1360, minX: 1295, maxX: 1560, y: GROUND_Y },
+              { type: 'spiky', x: 1470, minX: 1295, maxX: 1560, y: GROUND_Y },
+              { type: 'bee', x: 1770, minX: 1660, maxX: 1890, y: 134 },
+              { type: 'hopper', x: 1940, minX: 1885, maxX: 2290, y: GROUND_Y },
+              { type: 'fast', x: 2070, minX: 1885, maxX: 2290, y: GROUND_Y },
+              { type: 'spiky', x: 2200, minX: 1885, maxX: 2290, y: GROUND_Y },
+              { type: 'bee', x: 2380, minX: 2260, maxX: 2490, y: 138 },
+              { type: 'fast', x: 2630, minX: 2585, maxX: 2850, y: GROUND_Y },
+              { type: 'hopper', x: 2770, minX: 2585, maxX: 2850, y: GROUND_Y }
             ],
-            flagX: 2820
+            flagX: 3160
           }
         ];
       }
@@ -1080,12 +1428,15 @@
         pickups = (level.pickups || []).map((pk, i) => ({
           x: pk.x, y: pk.y, kind: pk.kind, collected: false, emerging: false, vy: 0, vx: 0, phase: i * 1.1
         }));
+        const diff = level.diff || 1;
         enemies = level.enemies.map((e, i) => ({
           ...e,
           w: 30, h: 24,
-          vx: e.type === 'fast' ? 112 : e.type === 'spiky' ? 78 : e.type === 'bee' ? 70 : 66,
+          vx: (e.type === 'fast' ? 112 : e.type === 'spiky' ? 78 : e.type === 'hopper' ? 84 : e.type === 'bee' ? 72 : 66) * diff,
           baseY: e.type === 'bee' ? e.y : e.y - 24,
           y: e.type === 'bee' ? e.y : e.y - 24,
+          vy: 0,
+          hopTimer: 0.65 + (i % 3) * 0.45,
           alive: true, squashed: 0, phase: i * 0.85
         }));
         fireballs = [];
@@ -1139,7 +1490,8 @@
           b.type = 'button';
           const done = !!saveData.cleared[idx];
           b.className = 'lvl-btn' + (idx === levelIndex ? ' selected' : '') + (done ? ' done' : '');
-          b.innerHTML = `<span>${lv.icon} ${idx + 1}${done ? ' ⭐' : ''}</span><small>${lv.name}</small>`;
+          const diffColor = idx < 2 ? '#4ade80' : idx < 4 ? '#facc15' : idx < 7 ? '#fb923c' : '#f43f5e';
+          b.innerHTML = `<span>${lv.icon}${done ? '⭐' : ''}</span><small>${idx + 1}. ${lv.name}</small><span class="diff-tag" style="color:${diffColor}">${lv.diffLabel}</span>`;
           b.addEventListener('click', () => {
             ensureAudio();
             loadLevel(idx, false);
@@ -1155,8 +1507,13 @@
         overlayTitle.textContent = opts.title;
         overlayDesc.textContent = opts.desc;
         overlayBtn.textContent = opts.btnLabel;
-        powerLegend.style.display = opts.showLegend ? 'flex' : 'none';
-        levelsGrid.style.display = opts.showLevels ? 'grid' : 'none';
+        const clearedCount = Object.values(saveData.cleared || {}).filter(Boolean).length;
+        metaBest.textContent = saveData.best;
+        metaCleared.textContent = `${clearedCount}/${levels.length}`;
+        menuMeta.style.display = opts.showMenuChrome ? 'flex' : 'none';
+        menuTabs.style.display = opts.showLevels ? 'flex' : 'none';
+        panelLevels.style.display = opts.showLevels ? '' : 'none';
+        panelGuide.style.display = opts.showLevels ? '' : 'none';
         if (opts.showLevels) renderLevelsGrid();
         if (opts.showStats) {
           statScore.textContent = score;
@@ -1180,11 +1537,11 @@
         showOverlay({
           badge: '🌟',
           title: 'مغامرة النجم',
-          desc: 'اختار الدور وابدأ — اجمع القوات الخارقة واضرب الحشرات!',
-          btnLabel: `العب دور ${levelIndex + 1}`,
-          showLegend: true,
+          desc: '10 أدوار بتزيد صعوبتها بالتدريج — اختار دور وابدأ المغامرة!',
+          btnLabel: `▶ ابدأ دور ${levelIndex + 1} (${levels[levelIndex].name})`,
+          showMenuChrome: true,
           showLevels: true,
-          showStats: saveData.best > 0,
+          showStats: false,
           showMenuBtn: false
         });
       }
@@ -1419,13 +1776,24 @@
         worldTime += dt;
         if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt);
 
-        if (level.theme === 'snow') {
+        if (level.theme === 'snow' || level.theme === 'storm' || level.theme === 'lava' || level.theme === 'nightforest') {
           for (const f of snowflakes) {
-            f.x += f.vx * dt;
-            f.y += f.vy * dt;
-            if (f.y > VIEW_H + 8) { f.y = -6; f.x = Math.random() * 900; }
-            if (f.x < -10) f.x = 900;
-            if (f.x > 910) f.x = -10;
+            if (level.theme === 'storm') {
+              f.x -= 95 * dt; f.y += (f.vy * 4.2 + 120) * dt;
+              if (f.y > VIEW_H + 8) { f.y = -10; f.x = Math.random() * 960; }
+              if (f.x < -10) f.x = 940;
+            } else if (level.theme === 'lava') {
+              f.x += f.vx * dt; f.y -= (f.vy * 0.9) * dt;
+              if (f.y < -10) { f.y = VIEW_H + 6; f.x = Math.random() * 900; }
+            } else if (level.theme === 'nightforest') {
+              f.x += Math.sin(worldTime * 2 + f.r * 5) * 14 * dt;
+              f.y += Math.cos(worldTime * 1.5 + f.r * 3) * 10 * dt;
+            } else {
+              f.x += f.vx * dt; f.y += f.vy * dt;
+              if (f.y > VIEW_H + 8) { f.y = -6; f.x = Math.random() * 900; }
+              if (f.x < -10) f.x = 900;
+              if (f.x > 910) f.x = -10;
+            }
           }
         }
 
@@ -1694,7 +2062,22 @@
           if (e.x <= e.minX) { e.x = e.minX; e.vx = Math.abs(e.vx); }
           else if (e.x >= e.maxX) { e.x = e.maxX; e.vx = -Math.abs(e.vx); }
           if (e.type === 'bee') {
-            e.y = e.baseY + Math.sin(worldTime * 3.8 + e.phase) * 19;
+            const d = level.diff || 1;
+            e.y = e.baseY + Math.sin(worldTime * (3.2 * d) + e.phase) * (18 + Math.min(12, (d - 1) * 18));
+          } else if (e.type === 'hopper') {
+            if (e.y >= e.baseY - 0.5) {
+              e.y = e.baseY;
+              e.vy = 0;
+              e.hopTimer -= dt;
+              if (e.hopTimer <= 0) {
+                e.vy = -370;
+                e.hopTimer = Math.max(0.55, 1.35 - ((level.diff || 1) - 1) * 0.7);
+              }
+            } else {
+              e.vy += 1080 * dt;
+              e.y += e.vy * dt;
+              if (e.y > e.baseY) { e.y = e.baseY; e.vy = 0; }
+            }
           }
 
           const eBox = { x: e.x + 3, y: e.y + 3, w: e.w - 6, h: e.h - 4 };
@@ -1739,12 +2122,13 @@
           updateHUD();
           if (levelIndex < levels.length - 1) {
             gameState = 'levelclear';
+            const nextLv = levels[levelIndex + 1];
             showOverlay({
               badge: '🎉',
-              title: `برافو! خلصت ${level.name}`,
-              desc: `جاهز للدور اللي بعده: ${levels[levelIndex + 1].name} ${levels[levelIndex + 1].icon}؟`,
+              title: `برافو! خلصت دور ${levelIndex + 1}: ${level.name}`,
+              desc: `اللي جاي أصعب: ${nextLv.icon} دور ${levelIndex + 2} (${nextLv.name} — ${nextLv.diffLabel})`,
               btnLabel: 'الدور التالي ⬅',
-              showLegend: false,
+              showMenuChrome: false,
               showLevels: false,
               showStats: true,
               showMenuBtn: true
@@ -1752,11 +2136,11 @@
           } else {
             gameState = 'win';
             showOverlay({
-              badge: '🏆',
-              title: 'مبروك! بطل الـ 6 أدوار!',
-              desc: 'خلصت كل الأدوار وجمعت النجوم زي المحترفين!',
+              badge: '👑',
+              title: 'أسطورة! بطل الـ 10 أدوار!',
+              desc: 'غلبت كل الحشرات وخلصت أصعب دور بنجاح!',
               btnLabel: 'العب من الأول',
-              showLegend: false,
+              showMenuChrome: true,
               showLevels: true,
               showStats: true,
               showMenuBtn: false
@@ -1797,6 +2181,18 @@
           grad.addColorStop(0, '#1e1b4b');
           grad.addColorStop(0.55, '#4c1d95');
           grad.addColorStop(1, '#c084fc');
+        } else if (t === 'lava') {
+          grad.addColorStop(0, '#450a0a');
+          grad.addColorStop(0.52, '#b91c1c');
+          grad.addColorStop(1, '#f97316');
+        } else if (t === 'nightforest') {
+          grad.addColorStop(0, '#022c22');
+          grad.addColorStop(0.55, '#065f46');
+          grad.addColorStop(1, '#10b981');
+        } else if (t === 'storm') {
+          grad.addColorStop(0, '#0f172a');
+          grad.addColorStop(0.55, '#334155');
+          grad.addColorStop(1, '#64748b');
         } else if (t === 'desert') {
           grad.addColorStop(0, '#f97316');
           grad.addColorStop(0.55, '#fdba74');
@@ -1919,10 +2315,10 @@
 
       function drawGround() {
         const t = level.theme;
-        const soil = t === 'desert' ? '#b45309' : t === 'snow' ? '#475569' : t === 'starry' ? '#312e81' : '#92400e';
-        const speck = t === 'desert' ? '#92400e' : t === 'snow' ? '#334155' : t === 'starry' ? '#1e1b4b' : '#78350f';
-        const top = t === 'desert' ? '#facc15' : t === 'snow' ? '#f8fafc' : t === 'starry' ? '#a855f7' : t === 'forest' ? '#10b981' : '#22c55e';
-        const hi = t === 'desert' ? '#fef08a' : t === 'snow' ? '#e0f2fe' : t === 'starry' ? '#e879f9' : '#4ade80';
+        const soil = t === 'desert' ? '#b45309' : t === 'snow' ? '#475569' : t === 'lava' ? '#27272a' : t === 'nightforest' ? '#1e293b' : t === 'storm' ? '#334155' : t === 'starry' ? '#312e81' : '#92400e';
+        const speck = t === 'desert' ? '#92400e' : t === 'snow' ? '#334155' : t === 'lava' ? '#18181b' : t === 'storm' ? '#1e293b' : t === 'starry' ? '#1e1b4b' : '#78350f';
+        const top = t === 'desert' ? '#facc15' : t === 'snow' ? '#f8fafc' : t === 'lava' ? '#f97316' : t === 'nightforest' ? '#10b981' : t === 'storm' ? '#38bdf8' : t === 'starry' ? '#a855f7' : t === 'forest' ? '#10b981' : '#22c55e';
+        const hi = t === 'desert' ? '#fef08a' : t === 'snow' ? '#e0f2fe' : t === 'lava' ? '#fde047' : t === 'nightforest' ? '#6ee7b7' : t === 'storm' ? '#bae6fd' : t === 'starry' ? '#e879f9' : '#4ade80';
 
         for (const [x1, x2] of level.ground) {
           if (x2 < cameraX - 20 || x1 > cameraX + viewW + 20) continue;
@@ -2148,12 +2544,16 @@
               }
             }
 
-            ctx.fillStyle = e.type === 'spiky' ? '#6d28d9' : e.type === 'fast' ? '#0f172a' : '#dc2626';
+            ctx.fillStyle = e.type === 'spiky' ? '#6d28d9' : e.type === 'fast' ? '#0f172a' : e.type === 'hopper' ? '#16a34a' : '#dc2626';
             ctx.beginPath();
             ctx.arc(0, 4, 13, Math.PI, 0);
             ctx.lineTo(13, 8); ctx.lineTo(-13, 8); ctx.closePath();
             ctx.fill();
-            ctx.fillStyle = e.type === 'spiky' ? '#c4b5fd' : e.type === 'fast' ? '#38bdf8' : '#7f1d1d';
+            if (e.type === 'hopper') {
+              ctx.fillStyle = '#fde047';
+              ctx.fillRect(-10, -2, 20, 3);
+            }
+            ctx.fillStyle = e.type === 'spiky' ? '#c4b5fd' : e.type === 'fast' ? '#38bdf8' : e.type === 'hopper' ? '#86efac' : '#7f1d1d';
             ctx.beginPath(); ctx.arc(-5, -1, 2.5, 0, Math.PI * 2); ctx.arc(1, -4, 2.2, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#ffffff';
             ctx.beginPath(); ctx.arc(7, 1, 3.8, 0, Math.PI * 2); ctx.fill();
@@ -2293,12 +2693,27 @@
       }
 
       function drawSnow() {
-        if (level.theme !== 'snow') return;
-        ctx.fillStyle = 'rgba(255,255,255,0.85)';
-        for (const f of snowflakes) {
+        if (level.theme === 'snow') {
+          ctx.fillStyle = 'rgba(255,255,255,0.85)';
+          for (const f of snowflakes) {
+            ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+          }
+        } else if (level.theme === 'storm') {
+          ctx.strokeStyle = 'rgba(186,230,253,0.45)';
+          ctx.lineWidth = 1.6;
           ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fill();
+          for (const f of snowflakes) { ctx.moveTo(f.x, f.y); ctx.lineTo(f.x - 5, f.y + 13); }
+          ctx.stroke();
+        } else if (level.theme === 'lava') {
+          ctx.fillStyle = 'rgba(253,224,71,0.75)';
+          for (const f of snowflakes) {
+            ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 0.9, 0, Math.PI * 2); ctx.fill();
+          }
+        } else if (level.theme === 'nightforest') {
+          for (const f of snowflakes) {
+            ctx.fillStyle = `rgba(167,243,208,${0.35 + 0.55 * Math.abs(Math.sin(worldTime * 3 + f.r * 7))})`;
+            ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 0.95, 0, Math.PI * 2); ctx.fill();
+          }
         }
       }
 

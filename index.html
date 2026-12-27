@@ -545,67 +545,60 @@
     }
     .btn-jump span.lbl { font-size: 12.5px; margin-top: 1px; font-weight: 800; }
 
-    /* Rotate-to-Landscape Lock Screen (strictly horizontal on mobile!) */
-    .rotate-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      padding: 24px;
-      text-align: center;
-      background: linear-gradient(160deg, #0c4a6e 0%, #0f172a 65%, #1e1b4b 100%);
-      color: #f8fafc;
-    }
-    .rotate-overlay.show { display: flex; }
-    .rotate-icon {
-      font-size: 64px;
-      line-height: 1;
-      display: inline-block;
-      animation: tiltPhone 1.8s ease-in-out infinite;
-    }
-    @keyframes tiltPhone {
-      0%, 20% { transform: rotate(0deg); }
-      55%, 80% { transform: rotate(-90deg); }
-      100% { transform: rotate(0deg); }
-    }
-    .rotate-overlay h2 {
-      margin: 0;
-      font-size: 24px;
-      font-weight: 900;
-      color: #fde047;
-    }
-    .rotate-overlay p {
-      margin: 0;
-      max-width: 300px;
-      font-size: 14px;
-      line-height: 1.6;
-      color: #cbd5e1;
-    }
-    .rotate-btn {
-      appearance: none;
-      border: none;
-      border-radius: 14px;
-      padding: 12px 20px;
-      font-size: 15px;
-      font-weight: 900;
-      color: #0f172a;
-      background: linear-gradient(135deg, #facc15, #f59e0b);
-      box-shadow: 0 4px 0 #b45309;
-      cursor: pointer;
-    }
-    .rotate-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #b45309; }
-
-    /* Auto-show rotate blocker in portrait on phones & portrait tablets */
+    /* Auto-Horizontal Mode: automatically renders sideways in portrait with ZERO button press! */
     @media (orientation: portrait) and (max-width: 1024px) {
-      .rotate-overlay { display: flex; }
-      .app { visibility: hidden; }
+      .app {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: 100vh;
+        height: 100vw;
+        width: 100dvh;
+        height: 100dvw;
+        max-width: none;
+        margin: 0;
+        transform: translate(-50%, -50%) rotate(90deg);
+        transform-origin: center center;
+        gap: 4px;
+        /* Safe-area insets mapped for 90deg clockwise rotation */
+        padding: max(4px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-top));
+      }
+      .hud { padding: 4px 10px; font-size: 11.5px; gap: 6px; border-radius: 11px; }
+      .hud-group { gap: 6px; }
+      .stat-pill, .lives-pill { padding: 2px 7px; font-size: 11px; }
+      .icon-btn { padding: 3px 8px; font-size: 11px; border-radius: 8px; }
+      .controls { bottom: 8px; padding: 0 12px; }
+      .ctrl-cluster { gap: 14px; }
+      .btn-move { width: clamp(60px, 10vh, 72px); height: clamp(60px, 10vh, 72px); font-size: 21px; }
+      .btn-attack { width: clamp(64px, 11vh, 76px); height: clamp(64px, 11vh, 76px); font-size: 20px; }
+      .btn-jump { width: clamp(70px, 12vh, 82px); height: clamp(70px, 12vh, 82px); font-size: 22px; }
+      .overlay { padding: 6px; align-items: flex-start; }
+      .card {
+        max-width: min(740px, 96%);
+        padding: 10px 14px;
+        gap: 5px;
+        border-radius: 18px;
+      }
+      .card-badge { font-size: 24px; }
+      .card h1 { font-size: 17px; }
+      .card p { font-size: 11.5px; line-height: 1.35; }
+      .levels-grid { grid-template-columns: repeat(10, 1fr); max-height: 132px; gap: 4px; }
+      .lvl-btn { padding: 4px 1px; font-size: 10px; border-radius: 9px; }
+      .lvl-num { min-width: 18px; font-size: 9.5px; padding: 0 4px; }
+      .lvl-stars { font-size: 8.5px; }
+      .lvl-btn small { font-size: 8px; }
+      .lvl-btn .diff-tag { font-size: 7.5px; }
+      .primary-btn { padding: 8px 14px; font-size: 13.5px; }
+      .secondary-btn, .install-btn { padding: 6px 10px; font-size: 12px; }
+      .ios-hint { font-size: 10px; padding: 4px 7px; }
+      .btn-row { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px; }
+      .btn-row > .primary-btn, .btn-row > .secondary-btn, .btn-row > .install-btn { flex: 1 1 170px; width: auto; }
+    }
+    @media (orientation: portrait) and (max-height: 680px) and (max-width: 1024px) {
+      .levels-grid { grid-template-columns: repeat(6, 1fr); }
     }
 
-    /* Full landscape layout polish with safe-area notch support */
+    /* Full native landscape layout polish with safe-area notch support */
     @media (orientation: landscape) {
       .app { max-width: 100%; }
       .card { margin: auto; }
@@ -659,13 +652,6 @@
   </style>
 </head>
 <body>
-  <!-- Strict Landscape-Only Blocker on Portrait Phones -->
-  <div id="rotateOverlay" class="rotate-overlay" role="dialog" aria-live="polite">
-    <div class="rotate-icon">📱</div>
-    <h2>لف الموبايل بالعرض!</h2>
-    <p>اللعبة بتشتغل في <strong>الوضع الأفقي فقط</strong> عشان تلعب براحتك وتشوف الدور كله بوضوح 🎮</p>
-    <button id="rotateLockBtn" type="button" class="rotate-btn">📲 تشغيل بالعرض (ملء الشاشة)</button>
-  </div>
   <div class="app">
     <!-- Top HUD -->
     <div class="hud">
@@ -1115,16 +1101,18 @@
 
       let viewW = 760;
       function resizeCanvas() {
-        const rect = canvas.getBoundingClientRect();
-        if (rect.width <= 0 || rect.height <= 0) return;
+        // clientWidth/clientHeight return unrotated local layout size even under CSS rotate(90deg)!
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        if (w <= 0 || h <= 0) return;
         const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        const nextW = Math.round(rect.width * dpr);
-        const nextH = Math.round(rect.height * dpr);
+        const nextW = Math.round(w * dpr);
+        const nextH = Math.round(h * dpr);
         if (canvas.width !== nextW || canvas.height !== nextH) {
           canvas.width = nextW;
           canvas.height = nextH;
         }
-        viewW = Math.max(360, Math.round(VIEW_H * (rect.width / rect.height)));
+        viewW = Math.max(360, Math.round(VIEW_H * (w / h)));
       }
       window.addEventListener('resize', resizeCanvas);
       window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 120));
@@ -3722,65 +3710,43 @@
         ctx.restore();
       }
 
-      const rotateOverlay = document.getElementById('rotateOverlay');
-      const rotateLockBtn = document.getElementById('rotateLockBtn');
-      const portraitMQ = window.matchMedia ? window.matchMedia('(orientation: portrait) and (max-width: 1024px)') : null;
-      let pausedByRotate = false;
-
-      function isPortraitBlocked() {
-        return portraitMQ ? portraitMQ.matches : (window.innerWidth < window.innerHeight && window.innerWidth <= 1024);
-      }
+      let lockTried = false;
       function tryLockLandscape() {
         try {
+          if (screen && screen.orientation && screen.orientation.lock) {
+            screen.orientation.lock('landscape').catch(() => {});
+          }
           const de = document.documentElement;
-          if (de && de.requestFullscreen && !document.fullscreenElement) {
-            de.requestFullscreen().then(() => {
-              if (screen.orientation && screen.orientation.lock) {
+          const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+          if (!lockTried && isTouchDevice && de && de.requestFullscreen && !document.fullscreenElement && window.innerWidth <= 1024) {
+            lockTried = true;
+            de.requestFullscreen({ navigationUI: 'hide' }).then(() => {
+              if (screen && screen.orientation && screen.orientation.lock) {
                 screen.orientation.lock('landscape').catch(() => {});
               }
             }).catch(() => {});
-          } else if (screen.orientation && screen.orientation.lock) {
-            screen.orientation.lock('landscape').catch(() => {});
           }
         } catch (_) {}
       }
       function syncOrientation() {
-        const blocked = isPortraitBlocked();
-        if (blocked !== pausedByRotate) {
-          pausedByRotate = blocked;
-          if (rotateOverlay) rotateOverlay.classList.toggle('show', blocked);
-          if (blocked) {
-            resetAllInputs();
-          } else {
-            lastTime = performance.now();
-            resizeCanvas();
-            setTimeout(resizeCanvas, 150);
-          }
+        lastTime = performance.now();
+        resizeCanvas();
+        setTimeout(resizeCanvas, 150);
+      }
+      // Attempt native lock immediately on load (works silently inside Android PWAs)
+      try {
+        if (screen && screen.orientation && screen.orientation.lock) {
+          screen.orientation.lock('landscape').catch(() => {});
         }
-      }
-      if (rotateLockBtn) {
-        rotateLockBtn.addEventListener('click', () => {
-          ensureAudio();
-          tryLockLandscape();
-          setTimeout(syncOrientation, 180);
-        });
-      }
-      if (overlayBtn) {
-        overlayBtn.addEventListener('click', tryLockLandscape);
-      }
-      if (portraitMQ && portraitMQ.addEventListener) {
-        portraitMQ.addEventListener('change', syncOrientation);
-      }
+      } catch (_) {}
+      // And silently lock fullscreen+landscape on the user's very first tap anywhere (no extra button!)
+      window.addEventListener('pointerdown', tryLockLandscape, { once: true, passive: true });
       window.addEventListener('resize', syncOrientation);
       window.addEventListener('orientationchange', () => setTimeout(syncOrientation, 120));
 
       let lastTime = performance.now();
       function loop(now) {
         requestAnimationFrame(loop);
-        if (pausedByRotate) {
-          lastTime = now;
-          return;
-        }
         const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
         lastTime = now;
         try {

@@ -535,13 +535,15 @@
     }
     .btn-attack span.lbl { font-size: 11.5px; margin-top: 1px; font-weight: 800; }
     .btn-attack span.ammo-tag {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 900;
       margin-top: 1px;
-      padding: 0 6px;
+      padding: 0 5px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.35);
+      background: rgba(0, 0, 0, 0.38);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      max-width: 94%;
     }
     .btn-attack.locked {
       background: rgba(30, 41, 59, 0.72);
@@ -674,7 +676,7 @@
         <span id="hudGlobalLives" class="lives-pill" title="قلوب الأدوار كلها (5 قلوب - كل قلب يرجع في دقيقتين)">💖 5/5</span>
         <span class="stat-pill" title="عملات الدور الحالي للنجوم">🪙 <span id="hudCoins">0/0</span> <span id="hudStars" class="stars-hud">☆☆☆</span></span>
         <span class="stat-pill">⭐ <span id="hudScore">0</span></span>
-        <span id="hudAmmo" class="stat-pill" title="تكلفة كرة النار">🔥 350</span>
+        <span id="hudAmmo" class="stat-pill" title="الضربات المتاحة أو الباقي لفتح الضرب">🔒 باقي 350</span>
       </div>
       <div class="hud-group">
         <button id="btnInstallTop" type="button" class="icon-btn install-pill hidden" aria-label="تثبيت اللعبة">📲 تثبيت</button>
@@ -753,7 +755,7 @@
           <button id="btnAttack" type="button" class="game-btn btn-attack" aria-label="ضرب">
             <span id="attackIcon">🔥</span>
             <span id="attackLbl" class="lbl">ضرب</span>
-            <span id="attackAmmo" class="ammo-tag">350</span>
+            <span id="attackAmmo" class="ammo-tag">باقي 350</span>
           </button>
           <button id="btnJump" type="button" class="game-btn btn-jump" aria-label="نط">
             <span>⬆</span><span class="lbl">نط</span>
@@ -2188,25 +2190,28 @@
         hudScore.textContent = score;
         hudLevel.textContent = `دور ${levelIndex + 1}/${levels.length}`;
         updateGlobalLivesUI();
+        const shotsLeft = Math.floor(saveData.wallet / SHOT_COST);
         if (hudWallet) hudWallet.textContent = `💰 ${saveData.wallet}`;
-        if (saveData.wallet >= SHOT_COST) {
-          hudAmmo.textContent = `🔥 ${SHOT_COST}`;
+        if (shotsLeft > 0) {
+          hudAmmo.textContent = `🔥 ×${shotsLeft}`;
           btnAttack.classList.remove('locked');
           attackIcon.textContent = '🔥';
           attackLbl.textContent = 'ضرب';
-          attackAmmo.textContent = `${SHOT_COST}`;
+          attackAmmo.textContent = `باقي ${shotsLeft}`;
         } else {
-          hudAmmo.textContent = `🔒 ${saveData.wallet}/${SHOT_COST}`;
+          const needed = Math.max(0, SHOT_COST - saveData.wallet);
+          hudAmmo.textContent = `🔒 باقي ${needed}`;
           btnAttack.classList.add('locked');
           attackIcon.textContent = '🪙';
           attackLbl.textContent = 'اجمع';
-          attackAmmo.textContent = `${saveData.wallet}/${SHOT_COST}`;
+          attackAmmo.textContent = `باقي ${needed}`;
         }
       }
 
       function onCoinEarned(x, y, val = COIN_NORMAL_VAL) {
-        const hadShot = saveData.wallet >= SHOT_COST;
+        const prevShots = Math.floor(saveData.wallet / SHOT_COST);
         saveData.wallet += val;
+        const newShots = Math.floor(saveData.wallet / SHOT_COST);
         persistSaveSoon();
         stageCoins = Math.min(stageTotalCoins, stageCoins + 1);
         const nowStars = calcStageStars(stageCoins, stageTotalCoins);
@@ -2216,9 +2221,13 @@
           addPopup(player.x + player.w / 2, player.y - 26, lbl, '#fde047');
           spawnBurst(player.x + player.w / 2, player.y, '#fde047', 12, 155);
           SFX.reload();
-        } else if (!hadShot && saveData.wallet >= SHOT_COST) {
+        } else if (newShots > prevShots) {
           SFX.reload();
-          addPopup(player.x + player.w / 2, player.y - 16, `🔥 الضرب فتح! (${SHOT_COST})`, '#fde047');
+          const msg = prevShots === 0 ? `🔥 الضرب فتح! (×${newShots})` : `🔥 +ضربة! (×${newShots})`;
+          addPopup(player.x + player.w / 2, player.y - 16, msg, '#fde047');
+        } else if (newShots === 0) {
+          const needed = SHOT_COST - saveData.wallet;
+          addPopup(x, y - 22, `باقي ${needed} للضرب`, '#fca5a5');
         }
       }
 

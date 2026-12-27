@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="مغامرة النجم" />
-  <meta name="description" content="لعبة منصات عربية زي ماريو بـ 30 دور متدرج الصعوبة وقوات خارقة عشوائية وعملاق ونبتة الوحش و5 قلوب محاولات!" />
+  <meta name="description" content="لعبة منصات عربية زي ماريو بـ 50 دور متدرج الصعوبة وعملات 50 و100 وقوات خارقة عشوائية وعملاق ونبتة الوحش و5 قلوب محاولات!" />
   <title>مغامرة النجم ⭐</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
@@ -326,6 +326,19 @@
       border-radius: 999px;
       font-size: 11.5px;
     }
+    .wallet-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.28), rgba(245, 158, 11, 0.22));
+      border: 1.5px solid rgba(250, 204, 21, 0.72);
+      color: #fef08a;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
     .lives-pill.empty {
       background: rgba(220, 38, 38, 0.35);
       border-color: rgba(248, 113, 113, 0.75);
@@ -565,7 +578,7 @@
       }
       .hud { padding: 4px 10px; font-size: 11.5px; gap: 6px; border-radius: 11px; }
       .hud-group { gap: 6px; }
-      .stat-pill, .lives-pill { padding: 2px 7px; font-size: 11px; }
+      .stat-pill, .lives-pill, .wallet-pill { padding: 2px 7px; font-size: 11px; }
       .icon-btn { padding: 3px 8px; font-size: 11px; border-radius: 8px; }
       .controls { bottom: 8px; padding: 0 12px; }
       .ctrl-cluster { gap: 14px; }
@@ -582,7 +595,7 @@
       .card-badge { font-size: 24px; }
       .card h1 { font-size: 17px; }
       .card p { font-size: 11.5px; line-height: 1.35; }
-      .levels-grid { grid-template-columns: repeat(10, 1fr); max-height: 132px; gap: 4px; }
+      .levels-grid { grid-template-columns: repeat(10, 1fr); max-height: 148px; gap: 3px; }
       .lvl-btn { padding: 4px 1px; font-size: 10px; border-radius: 9px; }
       .lvl-num { min-width: 18px; font-size: 9.5px; padding: 0 4px; }
       .lvl-stars { font-size: 8.5px; }
@@ -610,7 +623,7 @@
       }
       .hud { padding: 4px 10px; font-size: 11.5px; gap: 6px; border-radius: 11px; }
       .hud-group { gap: 6px; }
-      .stat-pill, .lives-pill { padding: 2px 7px; font-size: 11px; }
+      .stat-pill, .lives-pill, .wallet-pill { padding: 2px 7px; font-size: 11px; }
       .icon-btn { padding: 3px 8px; font-size: 11px; border-radius: 8px; }
       .controls {
         bottom: max(8px, env(safe-area-inset-bottom));
@@ -632,8 +645,8 @@
       .card p { font-size: 11.5px; line-height: 1.35; }
       .levels-grid {
         grid-template-columns: repeat(10, 1fr);
-        max-height: 132px;
-        gap: 4px;
+        max-height: 148px;
+        gap: 3px;
       }
       .lvl-btn { padding: 4px 1px; font-size: 10px; border-radius: 9px; }
       .lvl-num { min-width: 18px; font-size: 9.5px; padding: 0 4px; }
@@ -656,16 +669,17 @@
     <!-- Top HUD -->
     <div class="hud">
       <div class="hud-group">
+        <span id="hudWallet" class="wallet-pill" title="رصيد العملات (الضربة بـ 350)">💰 0</span>
         <span id="hudHearts" class="hearts" aria-label="قلوب الدور">❤️❤️❤️</span>
         <span id="hudGlobalLives" class="lives-pill" title="قلوب الأدوار كلها (5 قلوب - كل قلب يرجع في دقيقتين)">💖 5/5</span>
-        <span class="stat-pill" title="عملات الدور الحالي">🪙 <span id="hudCoins">0/0</span> <span id="hudStars" class="stars-hud">☆☆☆</span></span>
+        <span class="stat-pill" title="عملات الدور الحالي للنجوم">🪙 <span id="hudCoins">0/0</span> <span id="hudStars" class="stars-hud">☆☆☆</span></span>
         <span class="stat-pill">⭐ <span id="hudScore">0</span></span>
-        <span id="hudAmmo" class="stat-pill">🔥 5/5</span>
+        <span id="hudAmmo" class="stat-pill" title="تكلفة كرة النار">🔥 350</span>
       </div>
       <div class="hud-group">
         <button id="btnInstallTop" type="button" class="icon-btn install-pill hidden" aria-label="تثبيت اللعبة">📲 تثبيت</button>
         <button id="btnLevels" type="button" class="icon-btn" title="اختيار الدور">
-          <span id="hudLevel">دور 1/30</span> ▾
+          <span id="hudLevel">دور 1/50</span> ▾
         </button>
         <button id="btnSound" type="button" class="icon-btn" aria-label="الصوت">🔊</button>
         <button id="btnRestart" type="button" class="icon-btn" aria-label="إعادة">↻</button>
@@ -681,17 +695,17 @@
         <div class="card">
           <div id="overlayBadge" class="card-badge">🌟</div>
           <h1 id="overlayTitle">مغامرة النجم</h1>
-          <p id="overlayDesc">30 دور بتزيد صعوبتها بالتدريج — قوات خارقة عشوائية ونبتة الوحش!</p>
+          <p id="overlayDesc">50 دور بتزيد صعوبتها بالتدريج — قوات خارقة عشوائية ونبتة الوحش!</p>
 
           <div id="menuMeta" class="menu-meta">
             <span class="menu-chip">🏆 أعلى نتيجة: <span id="metaBest">0</span></span>
             <span class="menu-chip">💖 المحاولات: <span id="metaLives">5/5</span></span>
-            <span class="menu-chip">⭐ المكتمل: <span id="metaCleared">0/30</span></span>
-            <span class="menu-chip">🌟 النجوم: <span id="metaStars">0/90</span></span>
+            <span class="menu-chip">⭐ المكتمل: <span id="metaCleared">0/50</span></span>
+            <span class="menu-chip">🌟 النجوم: <span id="metaStars">0/150</span></span>
           </div>
 
           <div id="menuTabs" class="menu-tabs">
-            <button type="button" class="tab-btn active" data-tab="levels">🗺️ الأدوار (30)</button>
+            <button type="button" class="tab-btn active" data-tab="levels">🗺️ الأدوار (50)</button>
             <button type="button" class="tab-btn" data-tab="guide">⚡ القوات والحشرات</button>
           </div>
 
@@ -702,7 +716,7 @@
           <div id="panelGuide" class="tab-panel">
             <div class="guide-grid">
               <div class="guide-card"><strong>🌟 3 نجوم لكل دور + القوات</strong>ثلث الفلوس=⭐ · ثلثين=⭐⭐ · كلها=⭐⭐⭐<br>🦖 عملاق · 🛡️ حماية · ⚡ سرعة · 🔥 ثلاثي · 🧲 · ❤️</div>
-              <div class="guide-card"><strong>🐛 الوحوش والقلوب</strong>🔴⚫🐝🟣🟢 + 🌿 نبتة الوحش في المواسير<br>💖 5 قلوب (كل قلب يرجع في دقيقتين)</div>
+              <div class="guide-card"><strong>💰 العملات والضرب</strong>عملة 50 · عملة نادرة 100 · الضربة بـ 350<br>💖 5 قلوب (كل قلب يرجع في دقيقتين)</div>
             </div>
           </div>
 
@@ -739,7 +753,7 @@
           <button id="btnAttack" type="button" class="game-btn btn-attack" aria-label="ضرب">
             <span id="attackIcon">🔥</span>
             <span id="attackLbl" class="lbl">ضرب</span>
-            <span id="attackAmmo" class="ammo-tag">5/5</span>
+            <span id="attackAmmo" class="ammo-tag">350</span>
           </button>
           <button id="btnJump" type="button" class="game-btn btn-jump" aria-label="نط">
             <span>⬆</span><span class="lbl">نط</span>
@@ -814,6 +828,7 @@
       const hudHearts = document.getElementById('hudHearts');
       const hudGlobalLives = document.getElementById('hudGlobalLives');
       const metaLives = document.getElementById('metaLives');
+      const hudWallet = document.getElementById('hudWallet');
       const hudCoins = document.getElementById('hudCoins');
       const hudStars = document.getElementById('hudStars');
       const overlayStars = document.getElementById('overlayStars');
@@ -867,11 +882,13 @@
       const GLOBAL_MAX_LIVES = 5;
       const LIFE_REGEN_MS = 2 * 60 * 1000; // 2 minutes per heart
       const SAVE_KEY = 'star_adventure_save_v2';
-      let saveData = { best: 0, cleared: {}, stars: {}, globalLives: GLOBAL_MAX_LIVES, nextLifeAt: 0 };
+      let saveData = { best: 0, wallet: 0, cleared: {}, stars: {}, globalLives: GLOBAL_MAX_LIVES, nextLifeAt: 0 };
       try {
         const raw = localStorage.getItem(SAVE_KEY);
         if (raw) {
-          saveData = { best: 0, cleared: {}, stars: {}, globalLives: GLOBAL_MAX_LIVES, nextLifeAt: 0, ...JSON.parse(raw) };
+          saveData = { best: 0, wallet: 0, cleared: {}, stars: {}, globalLives: GLOBAL_MAX_LIVES, nextLifeAt: 0, ...JSON.parse(raw) };
+          if (typeof saveData.wallet !== 'number' || !isFinite(saveData.wallet)) saveData.wallet = 0;
+          saveData.wallet = Math.max(0, Math.floor(saveData.wallet));
           if (typeof saveData.globalLives !== 'number' || isNaN(saveData.globalLives)) saveData.globalLives = GLOBAL_MAX_LIVES;
           saveData.globalLives = Math.max(0, Math.min(GLOBAL_MAX_LIVES, Math.floor(saveData.globalLives)));
           if (!saveData.cleared || typeof saveData.cleared !== 'object' || Array.isArray(saveData.cleared)) saveData.cleared = {};
@@ -879,9 +896,16 @@
           if (typeof saveData.nextLifeAt !== 'number' || isNaN(saveData.nextLifeAt)) saveData.nextLifeAt = 0;
         }
       } catch (_) {}
+      let saveTimer = null;
       function persistSave() {
+        if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
         try { localStorage.setItem(SAVE_KEY, JSON.stringify(saveData)); } catch (_) {}
       }
+      function persistSaveSoon() {
+        if (saveTimer) return;
+        saveTimer = setTimeout(() => { saveTimer = null; persistSave(); }, 350);
+      }
+      window.addEventListener('pagehide', persistSave);
       function formatMMSS(ms) {
         const total = Math.max(0, Math.ceil(ms / 1000));
         const m = Math.floor(total / 60);
@@ -1096,8 +1120,11 @@
       const COYOTE_TIME = 0.13;
       const JUMP_BUFFER = 0.13;
       const MAX_HEARTS = 3;
-      const MAX_AMMO = 5;
-      const COINS_TO_REFILL = 3;
+      const COIN_NORMAL_VAL = 50;
+      const COIN_RARE_VAL = 100;
+      const COIN_RARE_CHANCE = 0.22;
+      const SHOT_COST = 350; // 7 x 50
+      const pickCoinValue = () => (Math.random() < COIN_RARE_CHANCE ? COIN_RARE_VAL : COIN_NORMAL_VAL);
 
       let viewW = 760;
       function resizeCanvas() {
@@ -1691,7 +1718,27 @@
           { name: 'برق السماء',    icon: '⛈️', theme: 'storm',       diff: 2.10, diffLabel: 'ناري+',   hasPower: false, segs: 8 },
           { name: 'قلعة الليل',    icon: '🏰', theme: 'nightforest', diff: 2.13, diffLabel: 'ملحمي',   hasPower: true,  segs: 9 },
           { name: 'بوابة النجوم',  icon: '🌠', theme: 'starry',      diff: 2.15, diffLabel: 'ملحمي+',  hasPower: false, segs: 9 },
-          { name: 'عرش الأبطال',   icon: '🏆', theme: 'starry',      diff: 2.18, diffLabel: 'أسطورة!', hasPower: true,  segs: 9 }
+          { name: 'عرش الأبطال',   icon: '🏆', theme: 'starry',      diff: 2.18, diffLabel: 'أسطوري',  hasPower: true,  segs: 9 },
+          { name: 'وادي الصواعق',  icon: '⚡', theme: 'storm',       diff: 2.20, diffLabel: 'عنيف',    hasPower: false, segs: 9 },
+          { name: 'شلال الحمم',    icon: '🌋', theme: 'lava',        diff: 2.22, diffLabel: 'عنيف',    hasPower: true,  segs: 9 },
+          { name: 'جليد القطب',    icon: '❄️', theme: 'snow',        diff: 2.24, diffLabel: 'عنيف+',   hasPower: false, segs: 9 },
+          { name: 'أرض الغموض',    icon: '🦉', theme: 'nightforest', diff: 2.26, diffLabel: 'متوحش',   hasPower: true,  segs: 10 },
+          { name: 'عاصفة الرمال',  icon: '🏜️', theme: 'desert',      diff: 2.28, diffLabel: 'متوحش',   hasPower: false, segs: 10 },
+          { name: 'بركان اللهب',   icon: '🔥', theme: 'lava',        diff: 2.30, diffLabel: 'متوحش+',  hasPower: true,  segs: 10 },
+          { name: 'غيوم الرعد',    icon: '⛈️', theme: 'storm',       diff: 2.32, diffLabel: 'رهيب',    hasPower: false, segs: 10 },
+          { name: 'كهف الظلام',    icon: '🦇', theme: 'nightforest', diff: 2.34, diffLabel: 'رهيب',    hasPower: true,  segs: 10 },
+          { name: 'قصر الجليد',    icon: '🧊', theme: 'snow',        diff: 2.36, diffLabel: 'رهيب+',   hasPower: false, segs: 10 },
+          { name: 'مجرة النجوم',   icon: '🌌', theme: 'starry',      diff: 2.38, diffLabel: 'خرافي',   hasPower: true,  segs: 10 },
+          { name: 'طريق الإعصار',  icon: '🌪️', theme: 'storm',       diff: 2.40, diffLabel: 'خرافي',   hasPower: false, segs: 11 },
+          { name: 'أتون النار',    icon: '☄️', theme: 'lava',        diff: 2.42, diffLabel: 'خرافي+',  hasPower: true,  segs: 11 },
+          { name: 'متاهة الظل',    icon: '🌑', theme: 'nightforest', diff: 2.44, diffLabel: 'جبار',    hasPower: false, segs: 11 },
+          { name: 'صحراء الجحيم',  icon: '☀️', theme: 'desert',      diff: 2.46, diffLabel: 'جبار',    hasPower: true,  segs: 11 },
+          { name: 'ذروة الثلج',    icon: '🏔️', theme: 'snow',        diff: 2.48, diffLabel: 'جبار+',   hasPower: false, segs: 11 },
+          { name: 'سماء العاصفة',  icon: '🌩️', theme: 'storm',       diff: 2.50, diffLabel: 'مهيب',    hasPower: true,  segs: 11 },
+          { name: 'حصن البركان',   icon: '🏯', theme: 'lava',        diff: 2.52, diffLabel: 'مهيب+',   hasPower: false, segs: 12 },
+          { name: 'بحر الكواكب',   icon: '🪐', theme: 'starry',      diff: 2.54, diffLabel: 'فائق',    hasPower: true,  segs: 12 },
+          { name: 'بوابة الأسطورة',icon: '👑', theme: 'starry',      diff: 2.56, diffLabel: 'فائق+',   hasPower: false, segs: 12 },
+          { name: 'عرش الخلود',    icon: '💎', theme: 'starry',      diff: 2.60, diffLabel: 'أسطورة!', hasPower: true,  segs: 12 }
         ];
         const enemyTypesPool = ['beetle', 'fast', 'spiky', 'hopper'];
         extraConfigs.forEach((cfg, k) => {
@@ -1764,7 +1811,7 @@
                   y: 204 - ((sIdx + k) % 3) * 8,
                   w: mpW, h: 18,
                   minX: mpMin, maxX: mpMax,
-                  vx: Math.min(176, 112 + (stNum - 10) * 4)
+                  vx: Math.min(184, 112 + (stNum - 10) * 2.5)
                 });
               }
               coins.push([curX + segLen + Math.round(gapW / 2), 162]);
@@ -1796,7 +1843,7 @@
         const eExtendPool = ['beetle', 'fast', 'spiky', 'hopper'];
         for (let idx = 0; idx < list20.length; idx++) {
           const lv = list20[idx];
-          const minTarget = idx === 0 ? 2420 : Math.max(2420 + idx * 175, list20[idx - 1].length + 140);
+          const minTarget = idx === 0 ? 2420 : Math.max(2420 + idx * 140, list20[idx - 1].length + 110);
           if (lv.length >= minTarget) continue;
           const stones = lv.blocks.filter(b => b.type === 'stone');
           const stairsLeft = stones.length ? Math.min(...stones.map(b => b.x)) : (lv.flagX - 220);
@@ -1836,7 +1883,7 @@
                   y: 204 - ((idx + chunkIdx) % 3) * 8,
                   w: mpW, h: 18,
                   minX: mpMin, maxX: mpMax,
-                  vx: Math.min(172, 80 + idx * 3)
+                  vx: Math.min(182, 80 + idx * 2.2)
                 });
               }
             }
@@ -2010,8 +2057,7 @@
       // Active superpower timers (seconds remaining)
       let powers = { giant: 0, shield: 0, speed: 0, triple: 0, magnet: 0 };
       let plants = [];
-      let ammo = MAX_AMMO;
-      let refillCoins = 0;
+      // Wallet-driven shooting (SHOT_COST = 350)
 
       const input = {
         left: false,
@@ -2062,7 +2108,7 @@
         if (pipes.length > 0) {
           const indices = pipes.map((_, i) => i).sort(() => Math.random() - 0.5);
           const maxPlants = Math.max(1, pipes.length - 1);
-          const chance = Math.min(0.68, 0.34 + levelIndex * 0.012);
+          const chance = Math.min(0.72, 0.34 + levelIndex * 0.009);
           let count = 0;
           for (const pi of indices) {
             if (count >= maxPlants) break;
@@ -2072,7 +2118,7 @@
                 pipeX: p.x, pipeY: p.y, pipeW: p.w,
                 maxH: 38, height: 0,
                 phase: Math.random() * 6,
-                cycle: Math.max(3.1, 5.2 - levelIndex * 0.065),
+                cycle: Math.max(2.9, 5.2 - levelIndex * 0.05),
                 hiddenTimer: 0
               });
               count++;
@@ -2083,13 +2129,13 @@
             plants.push({
               pipeX: p.x, pipeY: p.y, pipeW: p.w,
               maxH: 38, height: 0, phase: Math.random() * 4,
-              cycle: Math.max(3.1, 5.2 - levelIndex * 0.065),
+              cycle: Math.max(2.9, 5.2 - levelIndex * 0.05),
               hiddenTimer: 0
             });
           }
         }
         movingPlatforms = level.movingPlatforms.map(mp => ({ ...mp, prevX: mp.x }));
-        coins = level.coins.map(([x, y], i) => ({ x, y, r: 9, collected: false, phase: i * 0.45 }));
+        coins = level.coins.map(([x, y], i) => { const value = pickCoinValue(); return { x, y, r: value === 100 ? 11 : 9, value, collected: false, phase: i * 0.45 }; });
         stageCoins = 0;
         stageTotalCoins = level.coins.length + level.blocks.filter(b => b.type === 'q').length;
         prevStageStars = 0;
@@ -2100,7 +2146,7 @@
         enemies = level.enemies.map((e, i) => ({
           ...e,
           w: 30, h: 24,
-          vx: (e.type === 'fast' ? 112 : e.type === 'spiky' ? 78 : e.type === 'hopper' ? 84 : e.type === 'bee' ? 72 : 66) * diff,
+          vx: Math.min(e.type === 'fast' ? 210 : e.type === 'hopper' ? 175 : e.type === 'spiky' ? 165 : e.type === 'bee' ? 160 : 150, (e.type === 'fast' ? 112 : e.type === 'spiky' ? 78 : e.type === 'hopper' ? 84 : e.type === 'bee' ? 72 : 66) * diff),
           baseY: e.type === 'bee' ? e.y : e.y - 24,
           y: e.type === 'bee' ? e.y : e.y - 24,
           vy: 0,
@@ -2115,8 +2161,7 @@
         shakeTimer = 0;
         flagAnim = 0;
         stageBannerTimer = 2.4;
-        ammo = MAX_AMMO;
-        refillCoins = 0;
+        // Wallet persists across stages & retries
         rebuildSolids();
         updateHUD();
         updatePowersBar();
@@ -2143,22 +2188,26 @@
         hudScore.textContent = score;
         hudLevel.textContent = `دور ${levelIndex + 1}/${levels.length}`;
         updateGlobalLivesUI();
-        if (ammo > 0) {
-          hudAmmo.textContent = `🔥 ${ammo}/${MAX_AMMO}`;
+        if (hudWallet) hudWallet.textContent = `💰 ${saveData.wallet}`;
+        if (saveData.wallet >= SHOT_COST) {
+          hudAmmo.textContent = `🔥 ${SHOT_COST}`;
           btnAttack.classList.remove('locked');
           attackIcon.textContent = '🔥';
           attackLbl.textContent = 'ضرب';
-          attackAmmo.textContent = `${ammo}/${MAX_AMMO}`;
+          attackAmmo.textContent = `${SHOT_COST}`;
         } else {
-          hudAmmo.textContent = `🔒 🪙 ${refillCoins}/${COINS_TO_REFILL}`;
+          hudAmmo.textContent = `🔒 ${saveData.wallet}/${SHOT_COST}`;
           btnAttack.classList.add('locked');
           attackIcon.textContent = '🪙';
           attackLbl.textContent = 'اجمع';
-          attackAmmo.textContent = `${refillCoins}/${COINS_TO_REFILL}`;
+          attackAmmo.textContent = `${saveData.wallet}/${SHOT_COST}`;
         }
       }
 
-      function onCoinEarned(x, y) {
+      function onCoinEarned(x, y, val = COIN_NORMAL_VAL) {
+        const hadShot = saveData.wallet >= SHOT_COST;
+        saveData.wallet += val;
+        persistSaveSoon();
         stageCoins = Math.min(stageTotalCoins, stageCoins + 1);
         const nowStars = calcStageStars(stageCoins, stageTotalCoins);
         if (nowStars > prevStageStars) {
@@ -2166,20 +2215,10 @@
           const lbl = nowStars === 3 ? '⭐⭐⭐ كل الفلوس!' : nowStars === 2 ? '⭐⭐ نجمتين!' : '⭐ نجمة 1!';
           addPopup(player.x + player.w / 2, player.y - 26, lbl, '#fde047');
           spawnBurst(player.x + player.w / 2, player.y, '#fde047', 12, 155);
-          if (ammo > 0) SFX.reload();
-        }
-        if (ammo <= 0) {
-          refillCoins++;
-          if (refillCoins >= COINS_TO_REFILL) {
-            ammo = MAX_AMMO;
-            refillCoins = 0;
-            SFX.reload();
-            spawnBurst(player.x + player.w / 2, player.y + player.h / 2, '#f97316', 14, 170);
-            addPopup(player.x + player.w / 2, player.y - 12, `🔥 +${MAX_AMMO} طلقات!`, '#fde047');
-          } else {
-            const left = COINS_TO_REFILL - refillCoins;
-            addPopup(x, y - 22, `باقي ${left} للضرب`, '#fca5a5');
-          }
+          SFX.reload();
+        } else if (!hadShot && saveData.wallet >= SHOT_COST) {
+          SFX.reload();
+          addPopup(player.x + player.w / 2, player.y - 16, `🔥 الضرب فتح! (${SHOT_COST})`, '#fde047');
         }
       }
 
@@ -2220,7 +2259,7 @@
           const st = Math.max(0, Math.min(3, Math.floor(saveData.stars[idx] || 0)));
           const unlocked = isStageUnlocked(idx);
           b.className = 'lvl-btn' + (idx === levelIndex ? ' selected' : '') + (done ? ' done' : '') + (!unlocked ? ' locked-stage' : '');
-          const diffColor = idx < 5 ? '#4ade80' : idx < 11 ? '#facc15' : idx < 18 ? '#fb923c' : idx < 24 ? '#f43f5e' : '#c084fc';
+          const diffColor = idx < 8 ? '#4ade80' : idx < 17 ? '#facc15' : idx < 27 ? '#fb923c' : idx < 38 ? '#f43f5e' : '#c084fc';
           b.innerHTML = `<span class="lvl-num">${idx + 1}</span><span>${unlocked ? lv.icon : '🔒'}</span>${unlocked ? `<span class="lvl-stars">${starsHTML(st)}</span>` : ''}<small>${unlocked ? lv.name : 'مقفول'}</small><span class="diff-tag" style="color:${unlocked ? diffColor : '#64748b'}">${unlocked ? lv.diffLabel : 'عدّي ' + idx}</span>`;
           if (!unlocked || saveData.globalLives <= 0) b.disabled = true;
           b.addEventListener('click', () => {
@@ -2475,12 +2514,13 @@
             SFX.powerup();
             spawnBurst(block.x + 20, block.y, '#f5d0fe', 12, 130);
           } else {
+            const bVal = pickCoinValue();
             coinsCollected++;
-            score += 100;
+            score += bVal;
             SFX.coin();
-            spawnBurst(block.x + 20, block.y, '#fde047', 10, 130);
-            addPopup(block.x + 20, block.y - 6, '+100', '#fde047');
-            onCoinEarned(block.x + 20, block.y);
+            spawnBurst(block.x + 20, block.y, bVal === 100 ? '#38bdf8' : '#fde047', bVal === 100 ? 14 : 10, 145);
+            addPopup(block.x + 20, block.y - 6, `+${bVal}`, bVal === 100 ? '#38bdf8' : '#fde047');
+            onCoinEarned(block.x + 20, block.y, bVal);
             updateHUD();
           }
         } else {
@@ -2522,14 +2562,15 @@
         const isTriple = powers.triple > 0;
         const maxAllowed = isTriple ? 9 : 3;
         if (player.attackCooldown > 0 || fireballs.length >= maxAllowed) return;
-        if (ammo <= 0) {
-          player.attackCooldown = 0.35;
+        if (saveData.wallet < SHOT_COST) {
+          player.attackCooldown = 0.32;
           SFX.empty();
-          const left = COINS_TO_REFILL - refillCoins;
-          addPopup(player.x + player.w / 2, player.y - 10, `اجمع ${left} عملة!`, '#fca5a5');
+          const left = SHOT_COST - saveData.wallet;
+          addPopup(player.x + player.w / 2, player.y - 10, `باقي ${left} للضرب!`, '#fca5a5');
           return;
         }
-        ammo--;
+        saveData.wallet -= SHOT_COST;
+        persistSaveSoon();
         updateHUD();
         player.attackCooldown = isTriple ? 0.24 : 0.26;
         player.shootPose = 0.16;
@@ -2786,20 +2827,22 @@
           if (c.collected) continue;
           const dx = pcx - c.x;
           const dy = pcy - c.y;
+          if (Math.abs(dx) > 190 || Math.abs(dy) > 190) continue;
           const dist = Math.hypot(dx, dy);
           if (powers.magnet > 0 && dist < 175 && dist > 1) {
             const pull = 360 * dt;
             c.x += (dx / dist) * pull;
             c.y += (dy / dist) * pull;
           }
-          if (dist < 25) {
+          if (dist < (c.value === 100 ? 27 : 25)) {
             c.collected = true;
+            const cVal = c.value || COIN_NORMAL_VAL;
             coinsCollected++;
-            score += 50;
+            score += cVal;
             SFX.coin();
-            spawnBurst(c.x, c.y, '#fde047', 6, 95);
-            addPopup(c.x, c.y - 8, '+50', '#fde047');
-            onCoinEarned(c.x, c.y);
+            spawnBurst(c.x, c.y, cVal === 100 ? '#38bdf8' : '#fde047', cVal === 100 ? 10 : 6, cVal === 100 ? 125 : 95);
+            addPopup(c.x, c.y - 8, `+${cVal}`, cVal === 100 ? '#38bdf8' : '#fde047');
+            onCoinEarned(c.x, c.y, cVal);
             updateHUD();
           }
         }
@@ -2900,6 +2943,7 @@
             pl.height = 0;
             continue;
           }
+          if (pl.pipeX + pl.pipeW < cameraX - 100 || pl.pipeX > cameraX + viewW + 100) continue;
           const t = ((worldTime + pl.phase) % pl.cycle) / pl.cycle;
           if (t < 0.25) pl.height = pl.maxH * (t / 0.25);
           else if (t < 0.55) pl.height = pl.maxH;
@@ -2927,6 +2971,7 @@
         // Enemies
         for (const e of enemies) {
           if (!e.alive) continue;
+          if (e.maxX < cameraX - 280 || e.minX > cameraX + viewW + 280) continue;
           if (e.squashed > 0) {
             e.squashed -= dt;
             if (e.squashed <= 0) e.alive = false;
@@ -2937,7 +2982,7 @@
           else if (e.x >= e.maxX) { e.x = e.maxX; e.vx = -Math.abs(e.vx); }
           if (e.type === 'bee') {
             const d = level.diff || 1;
-            e.y = e.baseY + Math.sin(worldTime * (3.2 * d) + e.phase) * (18 + Math.min(12, (d - 1) * 18));
+            e.y = e.baseY + Math.sin(worldTime * Math.min(6.4, 3.2 * d) + e.phase) * (18 + Math.min(12, (d - 1) * 16));
           } else if (e.type === 'hopper') {
             if (e.y >= e.baseY - 0.5) {
               e.y = e.baseY;
@@ -3016,7 +3061,7 @@
             gameState = 'win';
             showOverlay({
               badge: '👑',
-              title: 'أسطورة! بطل الـ 30 دور!',
+              title: 'أسطورة! بطل الـ 50 دور!',
               desc: `${coinSummary} — غلبت كل الحشرات وخلصت أصعب دور!`,
               btnLabel: 'العب من الأول',
               earnedStars: earned,
@@ -3401,14 +3446,35 @@
           const spin = Math.abs(Math.cos(worldTime * 3.8 + c.phase));
           ctx.save();
           ctx.translate(c.x, c.y + bob);
-          ctx.fillStyle = '#f59e0b';
-          ctx.beginPath();
-          ctx.ellipse(0, 0, Math.max(3, c.r * spin), c.r, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#fef08a';
-          ctx.beginPath();
-          ctx.ellipse(0, 0, Math.max(1.5, c.r * 0.55 * spin), c.r * 0.62, 0, 0, Math.PI * 2);
-          ctx.fill();
+          if (c.value === 100) {
+            ctx.fillStyle = '#0284c7';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, Math.max(4, c.r * spin), c.r, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#fef08a';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, Math.max(2, c.r * 0.72 * spin), c.r * 0.72, 0, 0, Math.PI * 2);
+            ctx.fill();
+            if (spin > 0.45) {
+              ctx.fillStyle = '#ffffff';
+              ctx.font = 'bold 7.5px sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('100', 0, 0.5);
+            }
+          } else {
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, Math.max(3, c.r * spin), c.r, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, Math.max(1.5, c.r * 0.55 * spin), c.r * 0.62, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
           ctx.restore();
         }
       }
